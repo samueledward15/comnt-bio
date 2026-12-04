@@ -648,7 +648,8 @@ footer { background-color: var(--soft); background-image: var(--cell-tile); back
 @media (prefers-reduced-motion: reduce) { .dna .scroll { animation: none } }
 a.btn { text-decoration: none }
 
-</style></head><body>
+</style><link rel="stylesheet" href="comnt-nav/comnt-nav.css?v=1">
+</head><body>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#start" aria-label="Comnt Academy, Biology chapter 1">
@@ -4227,4 +4228,43 @@ route();
 })();
 
 </script>
+
+<!-- Comnt Nav v1: folders → lesson → part step by step (content untouched) -->
+<script>
+window.COMNT_NAV = {
+  title: 'Comnt Bio',
+  storeKey: 'comnt-nav:bio',
+  hubUrl: 'https://comnt-academy.vercel.app/',
+  fabIcon: 'icons/icon-192.png',
+  mountAfter: '.topbar',
+  hide: ['.topbar .tabs', '.bnav'],
+  theme: { bg:'var(--bg)', surface:'var(--card)', ink:'var(--ink)', muted:'var(--muted)', accent:'var(--accent)', 'accent-ink':'var(--on-accent)', line:'var(--outline)', head:'var(--soft)', 'head-ink':'var(--ink)', soft:'var(--surface)', done:'var(--accent-text)', font:'var(--font-body)', brand:'var(--font-head)' },
+  home: { eyebrow:'أحياء · تالتة ثانوي · ثانوية عامة', title:'الدعامة والحركة', lead:'افتح الفصل، اختار الدرس، وامشي في كل جزء خطوة خطوة. المصطلحات بالإنجليزي زي الامتحان، والشرح بالمصري.', foldersTitle:'اختار هتذاكر إيه', art:'.bio-hero svg.skel' },
+  folders: [
+    { id:'ch1', big:true, icon:'📂', title:'الفصل الأول: الدعامة والحركة', sub:'درسين، كل درس 3 أجزاء، وفيه معامل وفيديوهات', lead:'ابدأ بالمقدمة، وبعدها افتح الدرس الأول.', units:['start'], children:['l1','l2'] },
+    { id:'l1', parent:'ch1', icon:'🦴', title:'الدرس الأول: الدعامة', sub:'النبات · الإنسان · الغضاريف والمفاصل', units:['plant','skeleton','joints'] },
+    { id:'l2', parent:'ch1', icon:'💪', title:'الدرس التاني: الحركة', sub:'النبات · العضلات · الانقباض العضلي', units:['plantmove','muscle','contraction'] },
+    { id:'review', icon:'🔁', title:'مراجعة الفصل', sub:'مصطلحات · فلاش كاردز · أسئلة مقالية · اختبر نفسك · فيديوهات', lead:'بعد ما تخلص الدرسين، ثبّت كل حاجة هنا.', units:['terms','cards','exam','quiz','videos'] },
+    { id:'games', icon:'🎮', title:'الألعاب', sub:'8 ألعاب على الفصل كله', lead:'العب وثبّت المعلومة.', unit:'games', skip:['cn-games-1'] }
+  ],
+  units: [
+    { id:'start', container:'#v-start', steps:':scope > section', title:'مقدمة الفصل', num:'★', teaser:'الخريطة الذهنية والأهداف والأرقام المهمة' },
+    { id:'plant', container:'#v-plant', steps:':scope > section', title:'الدعامة في النبات', num:'1', teaser:'الخلية والأنسجة ووسائل الدعامة' },
+    { id:'skeleton', container:'#v-skeleton', steps:':scope > section', title:'الدعامة في الإنسان', num:'2', teaser:'الهيكل العظمي: العمود الفقري والجمجمة والأطراف' },
+    { id:'joints', container:'#v-joints', steps:':scope > section', title:'الغضاريف والمفاصل', num:'3', teaser:'الغضاريف والمفاصل والأربطة والأوتار' },
+    { id:'plantmove', container:'#v-plantmove', steps:':scope > section', title:'الحركة في النبات', num:'1', teaser:'اللمس والنوم والانتحاء والسحب والانسياب' },
+    { id:'muscle', container:'#v-muscle', steps:':scope > section', title:'الجهاز العضلي', num:'2', teaser:'أنواع العضلات وتركيب العضلة الهيكلية' },
+    { id:'contraction', container:'#v-contraction', steps:':scope > section', title:'الانقباض العضلي', num:'3', teaser:'نظرية الخيوط المنزلقة والإجهاد العضلي' },
+    { id:'terms', container:'#v-terms', steps:':scope > section', title:'مصطلحات طبية', num:'1', teaser:'الاتجاهات والمناطق وجذور الكلمات' },
+    { id:'cards', container:'#v-cards', steps:':scope > section', title:'فلاش كاردز وقاموس النطق', num:'2' },
+    { id:'exam', container:'#v-exam', steps:':scope > section', title:'أسئلة مقالية', num:'3' },
+    { id:'quiz', container:'#v-quiz', steps:':scope > section', title:'اختبر نفسك', num:'4', teaser:'أسئلة بأسلوب الامتحان والشرح بالمصري' },
+    { id:'videos', container:'#v-videos', steps:':scope > section', title:'فيديوهات الفصل', num:'5' },
+    { id:'games', container:'#v-games', steps:':scope > section', title:'الألعاب' }
+  ],
+  alias: { start:'home' },
+  titlesBySuffix: {}
+};
+</script>
+<script src="comnt-nav/comnt-nav.js?v=1"></script>
 </body></html>
