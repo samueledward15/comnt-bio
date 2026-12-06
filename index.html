@@ -4,12 +4,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Comnt Bio">
+<meta name="apple-mobile-web-app-title" content="Comnt أحياء">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Comnt Bio · Chapter 1</title>
+<title>Comnt أحياء · الفصل الأول</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="شرح تفاعلي للفصل الأول أحياء 3 ثانوي: الدعامة في النبات والإنسان">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -593,7 +593,7 @@ html { scroll-padding-top: 150px } section.block { scroll-margin-top: 150px }
 :root[data-theme="dark"] .brand-logo--light { display: none }
 :root[data-theme="dark"] .brand-logo--dark { display: block }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-logo--light { display: none } :root:not([data-theme="light"]) .brand-logo--dark { display: block } }
-.brand .bio-word { color: var(--accent-text); font-weight: 800; background: var(--soft); border: 2px solid var(--outline); border-radius: 999px; padding: 0 10px; font-size: .85em; margin-inline-start: 0 }
+.brand .bio-word { display: inline-block; line-height: 1.6; font-family: var(--font-body); color: var(--accent-text); font-weight: 800; background: var(--soft); border: 2px solid var(--outline); border-radius: 999px; padding: 0 10px; font-size: .85em; margin-inline-start: 0 }
 
 /* progress bar = DNA rungs */
 .progress > i { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Crect x='5' width='2' height='6' fill='%2322375C' fill-opacity='.35'/%3E%3C/svg%3E") repeat-x }
@@ -656,9 +656,9 @@ a.btn { text-decoration: none }
 </head><body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#start" aria-label="Comnt Academy, Biology chapter 1">
+    <a class="brand" href="#start" aria-label="Comnt أحياء، الفصل الأول">
       <img class="brand-logo brand-logo--light" src="assets/logo/comnt-logo-animated.svg" alt="Comnt Academy" width="136" height="36"><img class="brand-logo brand-logo--dark" src="assets/logo/comnt-logo-animated-reverse.svg" alt="" width="136" height="36">
-      <span><span class="bio-word">Bio</span><small>أحياء 3 ثانوي · الفصل الأول</small></span>
+      <span><span class="bio-word">أحياء</span><small>أحياء 3 ثانوي · الفصل الأول</small></span>
     </a>
     <nav class="tabs" aria-label="أقسام الفصل">
       <a class="tab" href="#start" data-view="start">البداية</a>
@@ -4236,7 +4236,7 @@ route();
 <!-- Comnt Nav v1: folders → lesson → part step by step (content untouched) -->
 <script>
 window.COMNT_NAV = {
-  title: 'Comnt Bio',
+  title: 'Comnt أحياء',
   storeKey: 'comnt-nav:bio',
   hubUrl: 'https://comnt-academy.vercel.app/',
   fabIcon: 'icons/icon-192.png',

@@ -1,4 +1,4 @@
-# Comnt Bio · أحياء 3 ثانوي
+# Comnt أحياء · تالتة ثانوي (Comnt Biology · Grade 12)
 
 Interactive web app for Egyptian Thanaweya Amma Biology, **Chapter 1: Support and Movement in Living Organisms**, by **Comnt Academy · كومنت أكاديمي**.
 
