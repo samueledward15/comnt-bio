@@ -1,0 +1,65 @@
+/* Comnt Bio Kit — live experiments for the biology chapters. Flat shapes, 3px outlines, no gradients or shadows. */
+.bk { border: 3px solid #22375C; border-radius: 20px; background: #F0F7E1; color: #22375C; padding: 8px; margin: 8px 0; direction: ltr; font-family: "DM Sans", system-ui, sans-serif; }
+.bk svg, .cl-lab .bk svg { display: block; width: 100%; height: auto; max-height: 42vh; background: transparent; border-radius: 12px; }
+.bk text { font: 700 16px "DM Sans", sans-serif; fill: #22375C; }
+.bk-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 2px 0 6px; }
+.bk-pill { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 2.5px solid #22375C; background: #fff; color: #22375C; font: 700 14px/1.1 "DM Sans", sans-serif; cursor: pointer; }
+.bk-pill[aria-pressed="true"] { background: #22375C; color: #fff; }
+.bk-pill--go { background: #7BB526; }
+.bk-pill:disabled { cursor: default; }
+.bk-pill.is-right { background: #2C9B5E; color: #fff; }
+.bk-pill.is-wrong { background: #EF8575; }
+.bk-ask { text-align: center; font: 700 15px/1.4 "DM Sans", sans-serif; margin: 4px 0 6px; }
+.bk-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bk-opts .bk-pill { border-radius: 14px; padding: 6px 8px; }
+.bk-read { margin-top: 6px; padding: 8px 12px; border-radius: 14px; border: 2.5px solid #22375C; background: #fff; font: 600 14.5px/1.55 "DM Sans", sans-serif; }
+.bk-read b.v { background: #EFD349; border-radius: 6px; padding: 0 .35em; }
+.bk-read .ar { display: block; margin-top: 2px; }
+.bk-read.is-stop b.v { background: #EF8575; }
+/* lab controls */
+.bk-ctl { display: grid; gap: 6px; margin-top: 6px; }
+.bk-ctl > div { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 6px; font: 800 13.5px/1.2 "DM Sans", sans-serif; }
+.bk-ctl .bk-seg { display: flex; gap: 4px; }
+.bk-ctl .bk-pill { flex: 1 1 0; min-width: 0; padding: 0 4px; min-height: 36px; font-size: 13px; border-radius: 12px; }
+.bk-tasks { list-style: none; margin: 8px 0 0 !important; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font: 600 14px/1.4 "DM Sans", sans-serif; }
+.bk-tasks li { max-width: none !important; margin: 0 !important; padding: 5px 10px; border: 2px dashed #22375C; border-radius: 12px; background: #fff; }
+.bk-tasks li::before { content: "○ "; font-weight: 800; }
+.bk-tasks li.is-done { background: #2C9B5E; color: #fff; border-style: solid; }
+.bk-tasks li.is-done::before { content: "✓ "; }
+.cl-lab:has(> .bk) { padding: 0; border: 0; background: transparent; }
+/* the eight cases on one page */
+.bk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bk-grid figure { margin: 0; border: 2.5px solid #22375C; border-radius: 14px; background: #fff; padding: 4px 4px 6px; text-align: center; font: 700 12.5px/1.25 "DM Sans", sans-serif; }
+.bk-grid figure small { display: block; font: 700 12px/1.3 "DM Sans", sans-serif; margin: 3px auto 0; border-radius: 6px; padding: 1px 4px; }
+.bk-grid .b { background: #CFE7A6; } .bk-grid .s { background: #EFD349; } .bk-grid .x { background: #EF8575; }
+.bk-grid svg { max-height: 20vh; }
+/* two short cards */
+.bk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.bk-two > div { border: 2.5px solid #22375C; border-radius: 16px; padding: 10px 12px; background: #FFF7E6; }
+.bk-two > div > b:first-child { display: block; font: 800 15.5px/1.3 "DM Sans", sans-serif; }
+@media (max-width: 640px) {
+  .bk { padding: 6px; border-radius: 16px; }
+  .bk-pill { min-height: 36px; padding: 0 10px; font-size: 13px; }
+  .bk-read { font-size: 13.5px; padding: 6px 10px; line-height: 1.5; }
+  .bk svg { max-height: 30vh; }
+  .bk-grid svg { max-height: 13vh; }
+  .bk-grid { gap: 5px; } .bk-grid figure { font-size: 12px; padding: 2px 2px 5px; }
+  .bk-two { gap: 6px; } .bk-two > div { padding: 8px 10px; font-size: 14px; line-height: 1.5; }
+}
+@media (min-width: 900px) {
+  .bk--side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+  .bk--side > .bk-stage { grid-column: 1; grid-row: 1 / span 5; }
+  .bk--side > :not(.bk-stage) { grid-column: 2; }
+}
+
+/* this kit on the lesson boards */
+[data-kit="bio"] .cl-check { color: #FFFFFF; }
+section[data-step] p.ar { max-width: none; }
+@media (max-width: 640px) {
+  [data-step="example"] .bk svg, [data-step="challenge"] .bk svg { max-height: 19vh; }
+  [data-step="example"] .bk-read .ar { display: none; }
+  .bk:has(.bk-ctl) svg { max-height: 18vh; }
+  .bk-ctl { gap: 4px; } .bk-ctl .bk-pill { min-height: 32px; }
+  .bk-tasks { gap: 3px; font-size: 12.5px; margin-top: 5px !important; } .bk-tasks li { padding: 2px 8px; }
+}
+section.cl-cols > .cl-steps { padding-top: 12px !important; }

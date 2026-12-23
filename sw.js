@@ -1,15 +1,16 @@
-// Comnt Bio service worker: app shell offline + font caching
-const VERSION = 'comnt-bio-v7';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/favicon.svg'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// Comnt أحياء 3 ث service worker: network-first (every update shows up at once), cache as the offline fallback. Fonts are cache-first.
+// Bump V when files change.
+const V = 'comnt-bio-v8';
+const SHELL = ['./', 'index.html', 'v1/', 'manifest.webmanifest', 'comnt/comnt-lesson.css', 'comnt/comnt-lesson.js', 'comnt/comnt-nav.css', 'comnt/comnt-nav.js', 'comnt/comnt-bidi.js',
+  'v1/comnt-nav/comnt-nav.css', 'v1/comnt-nav/comnt-nav.js', 'v1/comnt-bidi.js', 'labs/auxin-engine.js', 'labs/bio-kit.js', 'labs/bio-kit.css',
+  'comnt/logo.svg', 'comnt/logo-reverse.svg', 'comnt/mint/wave.svg', 'comnt/mint/explain.svg', 'comnt/mint/tea.svg', 'comnt/mint/think.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  // page: network first (get updates), fall back to cache when offline
-  if (req.mode === 'navigate') { e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('/index.html', c)); return r; }).catch(() => caches.match('/index.html'))); return; }
-  // fonts + same-origin assets: cache first, then network
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || r.type === 'opaque') { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; })));
-  }
+  const u = new URL(req.url), font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if (u.origin !== location.origin && !font) return;
+  if (font) { e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(req, c)); return res; }))); return; }
+  e.respondWith(fetch(req).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(req, c)); } return res; })
+    .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match(u.pathname.startsWith('/v1') ? 'v1/' : 'index.html'))));
 });
