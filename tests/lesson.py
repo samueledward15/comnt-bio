@@ -7,7 +7,7 @@ T = [s for s in steps(src, uid) if not only or s in only]
 def act(pg):
     pg.evaluate("""async () => { const s=[...document.querySelectorAll('section[data-step]')].find(x=>x.offsetParent); if(!s) return;
       s.querySelectorAll('.cl-next-step').forEach(b=>{for(let i=0;i<5&&b.isConnected;i++)b.click()}); s.querySelectorAll('details').forEach(d=>d.open=true);
-      const b=s.querySelector('.bk-opts .bk-pill, .bk .bk-pill--go'); if(b) b.click(); const o=s.querySelector('.cl-opt'); if(o) o.click(); await new Promise(r=>setTimeout(r,3000)); scrollTo(0,0); }""")
+      const b=s.querySelector('.bk-opts .bk-pill, .bk .bk-pill--go:not([data-g])'); if(b) b.click(); const o=s.querySelector('.cl-opt'); if(o) o.click(); await new Promise(r=>setTimeout(r,4600)); scrollTo(0,0); }""")
 A = {'#' + s: act for s in T}
 out = shoot(['#' + s for s in T], actions=A)
 for m, cols, w in (('m', 6, 330), ('d', 3, 640)):

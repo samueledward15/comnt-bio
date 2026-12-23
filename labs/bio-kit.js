@@ -116,13 +116,13 @@
       });
     };
     const right = r => ['left', 'right', 'away'].includes(r.verdict) ? 'other' : r.verdict;
-    const again = () => { ctl.innerHTML = '<div class="bk-bar"><button type="button" class="bk-pill bk-pill--go" data-run>↻ Run again</button></div>' + (seen[k] !== true && ask ? `<p class="bk-ask">${seen[k] === right(E.solve(E.CASES[k])) ? 'You called it! ✓' : 'Not what you expected? Read why:'}</p>` : ''); };
+    const again = () => { ctl.innerHTML = '<div class="bk-bar"><button type="button" class="bk-pill bk-pill--go" data-run>' + ComntIcons.line('replay') + ' Run again</button></div>' + (seen[k] !== true && ask ? `<p class="bk-ask">${seen[k] === right(E.solve(E.CASES[k])) ? 'You called it!' : 'Not what you expected? Read why:'}</p>` : ''); };
     const show = x => {
       stop(); k = x; const r = E.solve(E.CASES[k]); if (tabs) tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
       if (seen[k]) { draw(svg, r, 1, o); setRead(read, r, k); again(); return; }
       draw(svg, r, 0, o); read.hidden = true;
       ctl.innerHTML = ask ? `<p class="bk-ask">What will this seedling do?</p><div class="bk-opts">${[['towards', 'Bend towards the light'], ['straight', 'Grow straight up'], ['stops', 'Stop growing'], ['other', r.setup.light === 'dark' ? 'Bend to one side' : 'Bend away from it']].filter(q => !(q[0] === 'towards' && r.setup.light === 'dark')).map(q => `<button type="button" class="bk-pill" data-v="${q[0]}">${q[1]}</button>`).join('')}</div>`
-        : '<div class="bk-bar"><button type="button" class="bk-pill bk-pill--go" data-run>▶ Run the experiment</button></div>';
+        : '<div class="bk-bar"><button type="button" class="bk-pill bk-pill--go" data-run> ' + ComntIcons.line('play') + ' Run the experiment</button></div>';
     };
     if (tabs) tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
     ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) play(b.dataset.v); else play(seen[k] === true ? null : seen[k]); });
@@ -130,7 +130,7 @@
   }
 
   /* ---------- free lab ---------- */
-  const CTL = [['light', 'Light', [['left', 'Left'], ['right', 'Right'], ['all', 'All'], ['dark', 'Dark']]], ['tip', 'Tip', [['on', 'On'], ['off', 'Off'], ['left', '◧ Left'], ['right', 'Right ◨']]],
+  const CTL = [['light', 'Light', [['left', 'Left'], ['right', 'Right'], ['all', 'All'], ['dark', 'Dark']]], ['tip', 'Tip', [['on', 'On'], ['off', 'Off'], ['left', ComntIcons.line('half-left') + ' Left'], ['right', 'Right ' + ComntIcons.line('half-right')]]],
     ['cover', 'Cap', [['none', 'None'], ['opaque', 'Opaque'], ['glass', 'Glass']]], ['disc', 'Disc', [['none', 'None'], ['gelatin', 'Gelatine'], ['mica', 'Mica']]]];
   const side = r => ['left', 'right'].includes(r.setup.light);
   const TASKS = [['Side light, but it grows straight up', r => side(r) && r.verdict === 'straight'],
@@ -139,7 +139,7 @@
   function seedlab(box) {
     box.className = 'bk bk--side'; const stage = box.appendChild(h('<div class="bk-stage"></div>')), svg = newSvg(stage, 'Seedling lab'), s = { light: 'left', tip: 'on', cover: 'none', disc: 'none' }; let stop = () => {};
     const ctl = box.appendChild(h(`<div class="bk-ctl">${CTL.map(c => `<div><span>${c[1]}</span><span class="bk-seg" role="group" aria-label="${c[1]}">${c[2].map(v => `<button type="button" class="bk-pill" data-f="${c[0]}" data-v="${v[0]}">${v[1]}</button>`).join('')}</span></div>`).join('')}</div>`));
-    const bar = box.appendChild(h('<div class="bk-bar" style="margin-top:8px"><button type="button" class="bk-pill bk-pill--go">▶ Run the experiment</button></div>')), read = box.appendChild(h('<div class="bk-read" aria-live="polite" hidden></div>'));
+    const bar = box.appendChild(h('<div class="bk-bar" style="margin-top:8px"><button type="button" class="bk-pill bk-pill--go"> ' + ComntIcons.line('play') + ' Run the experiment</button></div>')), read = box.appendChild(h('<div class="bk-read" aria-live="polite" hidden></div>'));
     const ul = box.appendChild(h(`<ul class="bk-tasks">${TASKS.map(t => `<li>${t[0]}</li>`).join('')}</ul>`));
     const sync = () => { stop(); if (s.tip === 'off') s.cover = 'none'; read.hidden = true; ctl.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', s[b.dataset.f] === b.dataset.v); b.disabled = b.dataset.f === 'cover' && s.tip === 'off' && b.dataset.v !== 'none'; }); draw(svg, E.solve(s), 0); };
     ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; s[b.dataset.f] = b.dataset.v; sync(); });
@@ -158,5 +158,6 @@
   }
   const KIND = { seedling, seedlab, eight };
   const mountIn = root => root.querySelectorAll('[data-bk]').forEach(n => { if (n.dataset.on) return; n.dataset.on = 1; (KIND[n.dataset.bk] || (() => {}))(n); });
-  mountIn(document); window.BioKit = { mountIn };
+  window.BioKit = { mountIn, KIND, el, h, C, calm };
+  document.addEventListener('DOMContentLoaded', () => mountIn(document));   // after every kit has registered its widgets
 })();

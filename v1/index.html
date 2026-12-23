@@ -652,7 +652,7 @@ footer { background-color: var(--soft); background-image: var(--cell-tile); back
 @media (prefers-reduced-motion: reduce) { .dna .scroll { animation: none } }
 a.btn { text-decoration: none }
 
-</style><link rel="stylesheet" href="comnt-nav/comnt-nav.css?v=4">
+</style><link rel="stylesheet" href="comnt-nav/comnt-nav.css?v=5">
 </head><body>
 <header class="topbar">
   <div class="topbar-in">
@@ -1218,7 +1218,7 @@ a.btn { text-decoration: none }
   <section class="block">
     <span class="kicker">ثبّت المعلومة</span>
     <h2>فلاش كاردز <span class="en" style="color:var(--accent-text)">Flashcards</span></h2>
-    <p class="lead">المصطلح بالإنجليزي قدام، والمعنى العربي والشرح ورا. حاول تفتكر قبل ما تقلب. لو عرفتها دوس "حفظتها ✓"، ولو لأ دوس "تاني ↻" وهترجعلك.</p>
+    <p class="lead">المصطلح بالإنجليزي قدام، والمعنى العربي والشرح ورا. حاول تفتكر قبل ما تقلب. لو عرفتها دوس "حفظتها"، ولو لأ دوس "تاني" وهترجعلك.</p>
     <div class="filters" id="cardFilters"></div>
     <div class="fc-area">
       <button class="fc" id="fc" type="button" aria-label="اقلب الكارت"><div class="fc-in">
@@ -3853,7 +3853,7 @@ route();
   function xs(k) {
     $('#xsStage').innerHTML = xsectionSVG(k); $$('#xsBtns .btn').forEach(b => b.classList.toggle('on', b.dataset.x === k));
     const g = sarcomereGeom(0), cx = 200, x = k === 'I' ? cx - g.half + 30 : k === 'H' ? cx + 20 : cx - 60;
-    $('#xsSarc').innerHTML = sarcomereSVG(0).replace('</svg>', `<line x1="${x}" y1="36" x2="${x}" y2="160" style="stroke:var(--salmon);stroke-width:4;stroke-dasharray:6 4"/><text x="${x}" y="196" text-anchor="middle" class="dl sm">✂ cut</text></svg>`);
+    $('#xsSarc').innerHTML = sarcomereSVG(0).replace('</svg>', `<line x1="${x}" y1="36" x2="${x}" y2="160" style="stroke:var(--salmon);stroke-width:4;stroke-dasharray:6 4"/><text x="${x}" y="196" text-anchor="middle" class="dl sm">cut</text></svg>`);
     $('#xsInfo').innerHTML = `<span class="en-big">${XS[k][0]}</span><h4>${XS[k][1]}</h4><p>${XS[k][2]}</p>`;
   }
   $('#xsBtns').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) xs(b.dataset.x); }); xs('I');
@@ -4038,7 +4038,7 @@ route();
     const curve = (kind, x0, w, amp) => { let d = ''; for (let i = 0; i <= 40; i++) { const t = i / 40, rise = t < .3 ? t / .3 : 1, v = kind === 'spasm' ? amp * (t < .3 ? Math.sin(rise * Math.PI / 2) : 1) : amp * Math.sin(Math.min(1, t) * Math.PI) ** 1.2; d += (i ? ' L' : 'M') + (x0 + t * w).toFixed(1) + ' ' + Y(v).toFixed(1); } return d; };
     const w = 250 / n;
     for (let i = 0; i < n; i++) { const amp = k === 'fatigue' ? .85 * Math.pow(.72, i) : .85; const kind = k === 'spasm' && i === n - 1 ? 'spasm' : (k === 'spasm' ? 'normal' : k); paths += `<path d="${curve(kind, 40 + i * w, kind === 'spasm' ? 250 - i * w : w * .95, amp)}" class="myo-${k}"/>`; if (kind === 'spasm') break; }
-    let marks = ''; for (let i = 0; i < n; i++) marks += `<path d="M${(40 + i * w).toFixed(1)} 160 v8" class="axis"/><text x="${(40 + i * w).toFixed(1)}" y="180" text-anchor="middle" class="dl xs">⚡</text>`;
+    let marks = ''; for (let i = 0; i < n; i++) marks += `<path d="M${(40 + i * w).toFixed(1)} 160 v8" class="axis"/><path transform="translate(${(40 + i * w).toFixed(1)} 172) translate(-9 -9) scale(.75)" d="M13.5 3L5.5 13.5h5.7L10.3 21l8.2-11h-5.700z" fill="#EFD349" stroke="#22375C" stroke-width="2.4" stroke-linejoin="round"/>`;
     return `<svg viewBox="0 0 300 190" class="graph" role="img" aria-label="Myogram ${k}"><path d="M40 20 V150 H292" class="axis"/><text x="44" y="16" class="dl xs">Contraction strength</text><text x="290" y="146" text-anchor="end" class="dl xs">Time →</text>${paths}${marks}</svg>`;
   }
   let myoK = 'normal';
@@ -4245,12 +4245,12 @@ window.COMNT_NAV = {
   theme: { bg:'var(--bg)', surface:'var(--card)', ink:'var(--ink)', muted:'var(--muted)', accent:'var(--accent)', 'accent-ink':'var(--on-accent)', line:'var(--outline)', head:'var(--soft)', 'head-ink':'var(--ink)', soft:'var(--surface)', done:'var(--accent-text)', font:'var(--font-body)', brand:'var(--font-head)' },
   home: { eyebrow:'أحياء · تالتة ثانوي · ثانوية عامة', title:'الدعامة والحركة', lead:'افتح الفصل، اختار الدرس، وامشي في كل جزء خطوة خطوة. المصطلحات بالإنجليزي زي الامتحان، والشرح بالمصري.', foldersTitle:'اختار هتذاكر إيه', art:'.bio-hero svg.skel' },
   folders: [
-    { id:'ch1', big:true, icon:'📂', title:'الفصل الأول: الدعامة والحركة', sub:'درسين، كل درس 3 أجزاء، وفيه معامل وفيديوهات', lead:'ابدأ بالمقدمة، وبعدها افتح الدرس الأول.', units:['start'], children:['l1','l2'] },
-    { id:'l1', parent:'ch1', icon:'🦴', title:'الدرس الأول: الدعامة', sub:'النبات · الإنسان · الغضاريف والمفاصل', units:['plant','skeleton','joints'] },
-    { id:'l2', parent:'ch1', icon:'💪', title:'الدرس التاني: الحركة', sub:'النبات · العضلات · الانقباض العضلي', units:['plantmove','muscle','contraction'] },
-    { id:'review', icon:'🔁', title:'مراجعة الفصل', sub:'مصطلحات · فلاش كاردز · أسئلة مقالية · اختبر نفسك · فيديوهات', lead:'بعد ما تخلص الدرسين، ثبّت كل حاجة هنا.', units:['terms','cards','exam','quiz','videos'] },
-    { id:'all', icon:'📚', title:'كل فصول الأحياء', sub:'ارجع للصفحة الرئيسية: الفصل التاني وباقي المنهج', href:'../', units:[] },
-    { id:'games', icon:'🎮', title:'الألعاب', sub:'8 ألعاب على الفصل كله', lead:'العب وثبّت المعلومة.', unit:'games', skip:['cn-games-1'] }
+    { id:'ch1', big:true, icon:'folder', title:'الفصل الأول: الدعامة والحركة', sub:'درسين، كل درس 3 أجزاء، وفيه معامل وفيديوهات', lead:'ابدأ بالمقدمة، وبعدها افتح الدرس الأول.', units:['start'], children:['l1','l2'] },
+    { id:'l1', parent:'ch1', icon:'bone', title:'الدرس الأول: الدعامة', sub:'النبات · الإنسان · الغضاريف والمفاصل', units:['plant','skeleton','joints'] },
+    { id:'l2', parent:'ch1', icon:'muscle', title:'الدرس التاني: الحركة', sub:'النبات · العضلات · الانقباض العضلي', units:['plantmove','muscle','contraction'] },
+    { id:'review', icon:'review', title:'مراجعة الفصل', sub:'مصطلحات · فلاش كاردز · أسئلة مقالية · اختبر نفسك · فيديوهات', lead:'بعد ما تخلص الدرسين، ثبّت كل حاجة هنا.', units:['terms','cards','exam','quiz','videos'] },
+    { id:'all', icon:'books', title:'كل فصول الأحياء', sub:'ارجع للصفحة الرئيسية: الفصل التاني وباقي المنهج', href:'../', units:[] },
+    { id:'games', icon:'games', title:'الألعاب', sub:'8 ألعاب على الفصل كله', lead:'العب وثبّت المعلومة.', unit:'games', skip:['cn-games-1'] }
   ],
   units: [
     { id:'start', container:'#v-start', steps:':scope > section', title:'مقدمة الفصل', num:'★', teaser:'الخريطة الذهنية والأهداف والأرقام المهمة' },
@@ -4271,6 +4271,7 @@ window.COMNT_NAV = {
   titlesBySuffix: {}
 };
 </script>
-<script src="comnt-nav/comnt-nav.js?v=5"></script>
+<script src="comnt-nav/comnt-icons.js?v=1"></script>
+<script src="comnt-nav/comnt-nav.js?v=6"></script>
 <script src="comnt-bidi.js?v=2"></script>
 </body></html>
