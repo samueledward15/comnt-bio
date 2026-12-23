@@ -1,6 +1,6 @@
 // Comnt أحياء 3 ث service worker: network-first (every update shows up at once), cache as the offline fallback. Fonts are cache-first.
 // Bump V when files change.
-const V = 'comnt-bio-v9';
+const V = 'comnt-bio-v10';
 const SHELL = ['./', 'index.html', 'v1/', 'manifest.webmanifest', 'comnt/comnt-lesson.css', 'comnt/comnt-lesson.js', 'comnt/comnt-nav.css', 'comnt/comnt-nav.js', 'comnt/comnt-bidi.js', 'comnt/comnt-icons.js',
   'v1/comnt-nav/comnt-nav.css', 'v1/comnt-nav/comnt-nav.js', 'v1/comnt-bidi.js', 'v1/comnt-nav/comnt-icons.js', 'labs/auxin-engine.js', 'labs/bio-kit.js', 'labs/bio-kit.css', 'labs/hormone-engine.js', 'labs/hormone-kit.js',
   'comnt/logo.svg', 'comnt/logo-reverse.svg', 'comnt/mint/wave.svg', 'comnt/mint/explain.svg', 'comnt/mint/tea.svg', 'comnt/mint/think.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
