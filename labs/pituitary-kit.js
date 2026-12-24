@@ -150,4 +150,5 @@
     svg.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) set(g.dataset.p); }); set('X'); say('X');
   };
   SETS.lobes = { ask: 'Which lobe releases it into the blood?', bins: [['anterior', 'Anterior lobe'], ['posterior', 'Posterior lobe']], items: () => E.HORMONES.map(x => [x[1], x[3]]), why: { anterior: 'من الفص الأمامي (<bdi>adenohypophysis</bdi>)، وهو كمان اللي بيصنعه.', posterior: 'اتصنع في <bdi>hypothalamus</bdi>، واتخزّن وخرج من الفص الخلفي.' } };
+  window.PituitaryKit = { gland };
 })();
