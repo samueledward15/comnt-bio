@@ -27,7 +27,7 @@
   };
 
   /* ---------- the seedling ---------- */
-  const W = 420, H = 300, BX = 210, GY = 262, HW = 17, LEN = 112, TIP = 20;
+  const W = 420, H = 326, BX = 210, GY = 262, HW = 17, LEN = 112, TIP = 20;
   function draw(svg, r, t, o = {}) {
     svg.textContent = ''; const s = r.setup;
     const Lb = LEN * (1 + (r.grows ? .36 : 0) * t), th = r.angle * t * Math.PI / 180, a = .3 * Lb, b = .92 * Lb;
@@ -46,10 +46,15 @@
     }
     // soil
     el('path', { d: `M12 ${GY}H408`, stroke: C.ink, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
-    el('path', { d: `M70 ${GY}Q${BX} ${GY - 16} 350 ${GY}L330 ${H - 6}Q${BX} ${H + 6} 90 ${H - 6}Z`, fill: C.soil, stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    const SO = `M62 ${GY}Q${BX} ${GY - 16} 358 ${GY}L340 ${H - 14}Q338 ${H - 4} 326 ${H - 4}H94Q82 ${H - 4} 80 ${H - 14}Z`;
+    el('path', { d: SO, fill: C.soil }, svg); el('path', { d: `M68 ${GY + 22}Q${BX} ${GY + 12} 352 ${GY + 22}L340 ${H - 14}Q338 ${H - 4} 326 ${H - 4}H94Q82 ${H - 4} 80 ${H - 14}Z`, fill: '#8A5530' }, svg);
+    [[104, 12, 6], [134, 40, 7], [286, 42, 8], [318, 14, 6], [262, 14, 4], [160, 18, 4], [112, 46, 4], [306, 32, 4]].forEach(p => el('ellipse', { cx: p[0], cy: GY + p[1], rx: p[2] * 1.4, ry: p[2], fill: p[2] > 5 ? '#C99A6B' : '#6B3F22' }, svg));
+    [`M${BX} ${GY + 12}C${BX - 4} ${GY + 30} ${BX + 4} ${GY + 42} ${BX} ${GY + 56}`, `M${BX - 3} ${GY + 16}C${BX - 18} ${GY + 24} ${BX - 26} ${GY + 34} ${BX - 40} ${GY + 44}M${BX + 3} ${GY + 16}C${BX + 18} ${GY + 24} ${BX + 28} ${GY + 32} ${BX + 40} ${GY + 46}M${BX - 1} ${GY + 34}l-14 14M${BX + 1} ${GY + 38}l14 12`].forEach((d, i) => { el('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': i ? 5.5 : 8, 'stroke-linecap': 'round' }, svg); el('path', { d, fill: 'none', stroke: '#F6E6CF', 'stroke-width': i ? 2.6 : 4.6, 'stroke-linecap': 'round' }, svg); });
+    el('path', { d: SO, fill: 'none', stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
     // stem
     const N = 24, left = [], right = []; for (let i = 0; i <= N; i++) { left.push(off(Lb * i / N, -HW)); right.push(off(Lb * i / N, HW)); }
     el('path', { d: 'M' + left.map(P).join('L') + 'L' + right.reverse().map(P).join('L') + 'Z', fill: C.stem, stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    const strip = (u, w, c) => { const q = []; for (let i = 1; i < N; i++) q.push(off(Lb * i / N, u)); el('path', { d: 'M' + q.map(P).join('L'), fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, svg); }; strip(HW - 5.5, 8, '#83B53C'); strip(-HW + 5.5, 4, '#DDF0B4');
     // cells: the same 8 rows before and after, so growth shows as longer cells
     const cell = { stroke: C.ink, 'stroke-width': 1.2, 'stroke-opacity': .45, fill: 'none' }, mid = [];
     for (let i = 0; i <= N; i++) mid.push(off(Lb * i / N, 0)); el('path', Object.assign({ d: 'M' + mid.map(P).join('L') }, cell), svg);
@@ -59,7 +64,7 @@
     const disc = s.disc !== 'none', lift = disc ? 8 : 0, sh = s.tip === 'left' ? -HW : s.tip === 'right' ? HW : 0;
     const dome = (w, base, up) => `M${-w} ${base}V${-TIP - up}C${-w} ${-TIP - 26 - up} ${w} ${-TIP - 26 - up} ${w} ${-TIP - up}V${base}Z`;
     const tipG = el('g', { transform: `translate(${sh} ${-lift})` }, top);
-    if (s.tip !== 'off') el('path', { d: dome(HW, 0, 0), fill: C.tip, stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, tipG);
+    if (s.tip !== 'off') el('path', { d: dome(HW, 0, 0), fill: C.tip, stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, tipG); if (s.tip !== 'off') el('path', { d: `M${-HW + 6} -6V-20C${-HW + 6} -28 -6 -33 0 -34`, fill: 'none', stroke: '#8CC63F', 'stroke-width': 4, 'stroke-linecap': 'round' }, tipG);
     if (disc) el('rect', { x: -HW - 8, y: -lift, width: 2 * HW + 16, height: 8, rx: s.disc === 'mica' ? 0 : 4, fill: s.disc === 'mica' ? C.mica : C.gel, stroke: C.ink, 'stroke-width': 2.5 }, top);
     // auxin: 30 dots leave the tip and travel down the side the engine gives them
     if (r.made && !o.noaux) {

@@ -5,7 +5,7 @@
    data-bk="whoami" one clue, four hormones */
 (function () {
   'use strict';
-  const { KIND, el, h, calm } = window.BioKit, { K, O, svgOf, path, tube, text, dot, cl, along, play, loop, shell, tabs, SETS } = window.HormoneKit, { gland } = window.PituitaryKit, E = window.Chapter2Engine, I = window.ComntIcons;
+  const { KIND, el, h, calm } = window.BioKit, { K, O, svgOf, path, tube, text, dot, cl, along, play, loop, shell, tabs, SETS, lab: tag } = window.HormoneKit, { gland } = window.PituitaryKit, E = window.Chapter2Engine, I = window.ComntIcons, A = window.OrganArt;
   const BILE = '#2C9B5E', OUTC = '#C2410C', RED = '#F2A09A';
   /* ---------- pituitary → gonad → effect ---------- */
   const XW = { testosterone: 'الأمر جه من <bdi>LH</bdi>، و<b>الخلايا البينية</b> في الخصية هي اللي نفّذت.', estrogen: '<bdi>FSH</bdi> كبّر الحويصلة، و<b>حويصلة جراف</b> بتفرز الإستروجين. وبعدها الجسم الأصفر والمشيمة بيفرزوه كمان.', progesterone: '<bdi>LH</bdi> كوّن <b>الجسم الأصفر</b>، وهو اللي بيفرز البروجستيرون. ووقت الحمل المشيمة بتكمّل.', relaxin: 'بيزيد في <b>آخر الحمل</b> بس، وبيرخي الارتفاق العاني عشان الولادة تبقى أسهل.' };
@@ -13,7 +13,7 @@
     const svg = svgOf(shell(box), '0 0 420 270', 'From the pituitary gland to the sex hormones'); let k = 'testosterone', read, stop = () => {};
     const scene = t => { svg.textContent = ''; const a = E.AXIS[k]; if (a.order) { gland(svg, '6 16', .5, 'anterior'); text(svg, 60, 196, 'Anterior lobe'); }
       const v1 = a.order && tube(svg, 'M50 152C62 178 116 172 152 134', 15, RED), v2 = tube(svg, 'M250 112C268 108 276 108 292 108', 15, RED);
-      el('circle', { cx: 198, cy: 108, r: 56, fill: t > .5 ? K.cell : '#fff', stroke: K.ink, 'stroke-width': 3 }, svg); I.put(svg, a.organ, 198, 108, 78); text(svg, 212, 192, a.site); const p = a.out.split(', '); text(svg, 340, p[1] ? 36 : 56, p[0], 'middle', 'fill:' + OUTC); if (p[1]) text(svg, 340, 56, 'androsterone', 'middle', 'fill:' + OUTC); if (a.order) text(svg, 128, 74, a.order, 'middle', 'fill:' + K.sec);
+      el('circle', { cx: 198, cy: 108, r: 56, fill: t > .5 ? K.cell : '#fff', stroke: K.ink, 'stroke-width': 3 }, svg); A.put(svg, a.organ, 198, 108, 92); text(svg, 212, 192, a.site); const p = a.out.split(', '); text(svg, 340, p[1] ? 36 : 56, p[0], 'middle', 'fill:' + OUTC); if (p[1]) text(svg, 340, 56, 'androsterone', 'middle', 'fill:' + OUTC); if (a.order) text(svg, 128, 74, a.order, 'middle', 'fill:' + K.sec);
       el('rect', { x: 110, y: 204, width: 300, height: 60, rx: 14, fill: t > .86 ? K.pan : '#fff', stroke: K.ink, 'stroke-width': 3 }, svg); text(svg, 260, 230, a.effect[0], 'middle', 'font-size:15px'); text(svg, 260, 251, a.effect[1], 'middle', 'font-size:15px'); el('path', { d: 'M340 128V196M332 186L340 197L348 186', fill: 'none', stroke: K.ink, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg); el('circle', { cx: 340, cy: 104, r: 30, fill: '#fff', stroke: K.ink, 'stroke-width': 3 }, svg); text(svg, 340, 109, 'Blood', 'middle', 'fill:' + K.blood);
       if (v1) for (let i = 0; i < 6; i++) { const u = cl(t / .4 - i * .1); if (u > 0 && u < 1) dot(svg, along(v1, u), 5, K.sec); } for (let i = 0; i < 7; i++) { const u = cl((t - .5) / .3 - i * .08); if (u > 0) dot(svg, u < 1 ? along(v2, u) : { x: 322 + i % 3 * 18, y: 88 + i * 6 % 40 }, 5, OUTC); } if (t > .55) text(svg, 340, 109, 'Blood', 'middle', 'fill:' + K.blood + ';paint-order:stroke;stroke:#fff;stroke-width:4px'); };
     const set = tabs(box, [['testosterone', 'Testosterone'], ['estrogen', 'Estrogen'], ['progesterone', 'Progesterone'], ['relaxin', 'Relaxin']], x => { k = x; if (!read) return; say(); stop(); stop = play(scene, 3200, () => {}); }); read = box.appendChild(h('<div class="bk-read" aria-live="polite"></div>'));
@@ -22,15 +22,23 @@
   /* ---------- digestion ---------- */
   const GW = { gastrin: ['Gastrin · stomach → blood → stomach', 'طلع من <b>خلايا صماء</b> في بطانة المعدة، لف في الدم، ورجع لخلايا <b>قنوية</b> في نفس البطانة عشان تفرز العصارة المعدية.'], secretin: ['Secretin · duodenum → pancreas', 'هدف <b>واحد</b>: البنكرياس يفرز عصارته. ده هرمون ستارلنج اللي قابلناه في درس <bdi>2-2</bdi>.'], cck: ['Cholecystokinin · duodenum → pancreas and gallbladder', 'هدفين: البنكرياس يفرز عصارته، و<b>المرارة تنقبض</b> وتنزّل العصارة الصفراوية.'] };
   KIND.gi = box => {
-    const svg = svgOf(shell(box), '0 0 420 300', 'Hormones of the digestive canal'); let k = 'gastrin', read, stop = () => {};
-    const scene = t => { svg.textContent = ''; const r = E.GI[k], hit = t > .5;
-      const v0 = tube(svg, 'M64 74C20 20 150 -4 138 58', 12, RED), v1 = tube(svg, 'M206 226C236 186 262 184 298 200', 12, RED), v2 = tube(svg, 'M196 198C206 130 244 96 300 84', 12, RED);
-      const d1 = el('path', { d: 'M306 240C270 268 240 268 206 260', fill: 'none', stroke: K.ink, 'stroke-width': 3, 'stroke-dasharray': '6 5' }, svg), d2 = el('path', { d: 'M322 108C304 150 256 176 200 226', fill: 'none', stroke: K.ink, 'stroke-width': 3, 'stroke-dasharray': '6 5' }, svg);
-      const duo = tube(svg, 'M146 138C190 146 176 190 178 214C180 250 196 262 222 262', 36, K.gut); I.put(svg, 'stomach', 96, 106, 150); I.put(svg, 'pancreas', 348, 214, 116); I.put(svg, 'gallbladder', 336, 76, (k === 'cck' && hit ? 74 + 4 * Math.cos(t * 40) : 88));
-      text(svg, 84, 200, 'Stomach'); text(svg, 150, 246, 'Duodenum', 'end'); text(svg, 350, 286, 'Pancreas'); text(svg, 338, 24, 'Gallbladder');
-      const run = (pa, a, b, col, n) => { for (let i = 0; i < n; i++) { const u = cl((t - a) / (b - a) * (1 + .1 * n) - i * .1); if (u > 0 && u < 1) dot(svg, along(pa, u), 5, col); } };
-      if (k === 'gastrin') { run(v0, .04, .5, K.sec, 8); if (hit) for (let i = 0; i < 10; i++) { const u = cl((t - .5) / .4 - i * .04); if (u > 0) dot(svg, { x: 72 + i % 5 * 13, y: 92 + u * 50 + (i % 2) * 8 }, 4.6, K.juice); } }
-      else { run(v1, .04, .5, K.sec, 7); if (k === 'cck') run(v2, .04, .5, K.sec, 7); if (hit) { run(d1, .5, 1.05, K.juice, 9); if (k === 'cck') run(d2, .5, 1.05, BILE, 9); } } };
+    const svg = svgOf(shell(box), '0 0 420 356', 'Hormones of the digestive canal'); let k = 'gastrin', read, stop = () => {};
+    const pd = A.PDUCT, bd = A.BDUCT;
+    const line = (d, w, c, o) => el('path', Object.assign({ d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, o || {}), svg);
+    const lab = (x, y, s, an, st) => tag(svg, x, y, s, an, st);
+    const scene = t => { svg.textContent = ''; const r = E.GI[k], hit = t > .5, cck = k === 'cck', gas = k === 'gastrin';
+      A.gut(svg, { liver: true, squeeze: cck && hit ? .84 + .07 * Math.cos(t * 40) : 1 });
+      /* food */
+      const f = cl(t / .16), food = f < 1 ? { x: 263, y: 6 + f * 70 } : { x: 300, y: 140 }; if (f < 1) el('circle', { cx: food.x, cy: food.y, r: 8, fill: '#C98A3B', stroke: K.ink, 'stroke-width': 2.4 }, svg); else [[286, 150, 9], [304, 154, 11], [322, 148, 9], [306, 138, 7]].forEach(c => el('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#C98A3B', stroke: K.ink, 'stroke-width': 2.2 }, svg));
+      /* blood vessels: only the ones this hormone uses */
+      const vs = gas ? ['M226 172C236 214 408 226 408 134C408 108 398 96 370 96'] : cck ? ['M196 326C226 356 316 352 304 246', 'M118 246C98 238 104 208 98 178'] : ['M196 326C226 356 316 352 304 246'], v = vs.map(d => { const q = tube(svg, d, 16, RED); return q; });
+      const run = (pa, a, b, col, n, rr) => { for (let i = 0; i < n; i++) { const u = cl((t - a) / (b - a) * (1 + .1 * n) - i * .1); if (u > 0 && u < 1) { const c = dot(svg, along(pa, u), rr || 5, col); } } };
+      /* the endocrine cells */
+      const src = gas ? [[212, 168], [222, 170], [232, 172]] : [[190, 326], [201, 327], [212, 327]]; src.forEach(c => el('circle', { cx: c[0], cy: c[1], r: 5.4, fill: K.sec, stroke: K.ink, 'stroke-width': 2 }, svg)); if (cck) [[122, 256], [122, 268]].forEach(c => el('circle', { cx: c[0], cy: c[1], r: 5.4, fill: K.sec, stroke: K.ink, 'stroke-width': 2 }, svg));
+      v.forEach(x => run(x, .18, .55, K.sec, 8, 4.6));
+      if (hit) { if (gas) for (let i = 0; i < 12; i++) { const u = cl((t - .5) / .4 - i * .03); if (u > 0) dot(svg, { x: 360 - u * (22 + i % 4 * 15), y: 66 + i * 7 + u * 20 }, 4.4, K.juice); }
+        else { line(pd, 4.4, K.juice, { opacity: .9 }); const pr = line(pd, .1, 'none'); run(pr, .5, 1.05, K.juice, 9); for (let i = 0; i < 7; i++) { const u = cl((t - .66) / .3 - i * .05); if (u > 0) dot(svg, { x: 134 + (i % 3 - 1) * 6, y: 250 + u * (8 + i * 7) }, 4.2, i % 2 && cck ? BILE : K.juice); } if (cck) { line(bd, 7, '#5E9A2F'); run(line(bd, .1, 'none'), .5, 1.05, '#D8F0A8', 9, 3.6); } } }
+      lab(64, 66, 'Liver'); lab(318, 112, 'Stomach'); lab(262, 262, 'Pancreas'); lab(4, 208, 'Gallbladder', 'start'); lab(106, 326, 'Duodenum', 'end'); };
     const set = tabs(box, [['gastrin', 'Gastrin'], ['secretin', 'Secretin'], ['cck', 'Cholecystokinin']], x => { k = x; if (!read) return; say(); stop(); stop = play(scene, 4600, () => {}); }); const bar = box.appendChild(h(`<div class="bk-bar"><button type="button" class="bk-pill bk-pill--go">${I.line('play')} Food arrives</button></div>`)); read = box.appendChild(h('<div class="bk-read" aria-live="polite"></div>'));
     const say = () => { read.innerHTML = `<b class="v">${GW[k][0]}</b><span class="ar">${GW[k][1]}</span>`; }; bar.addEventListener('click', e => { if (!e.target.closest('button')) return; stop(); stop = play(scene, 4600, () => {}); });
     box.querySelector('[data-k=gastrin]').setAttribute('aria-pressed', true); say(); scene(.3);

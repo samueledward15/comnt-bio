@@ -84,3 +84,12 @@ section.cl-cols > .cl-steps { padding-top: 12px !important; }
 .bk-map button[aria-pressed="true"] { background: #22375C !important; color: #fff; }
 .bk-clue { font-size: 21px; max-width: 30ch; }
 @media (max-width: 640px) { .bk-map { gap: 5px; } .bk-map button { padding: 6px 8px; font-size: 13px; } .bk-mapbar .bk-pill { min-height: 32px; font-size: 12.5px; padding: 0 9px; } .bk-mapbar { gap: 5px; } .bk-clue { font-size: 18px; margin: 8px auto 10px; } }
+/* real photographs, with their credit line */
+.bk-real { margin: 0 auto 12px; max-width: 560px; }
+.bk-real img { display: block; width: 100%; max-height: 38vh; object-fit: contain; background: #fff; border: 3px solid #22375C; border-radius: 18px; }
+.bk-real figcaption { font-size: 13px; line-height: 1.4; margin-top: 6px; opacity: .8; direction: ltr; text-align: left; }
+@media (min-width: 900px) {
+  .cl-predict:has(> .bk-real) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 28px; align-content: start; max-width: none; }
+  .cl-predict > .bk-real { grid-row: 1 / span 6; margin: 0; max-width: none; }
+  .cl-predict > .bk-real img { width: auto; max-width: 100%; max-height: 52vh; }
+}
