@@ -1,0 +1,9 @@
+const E = require('../labs/chapter2-engine.js'), P = require('../labs/pituitary-engine.js'), A = require('../labs/adrenal-engine.js'); let bad = 0; const ok = (n, a, b = true) => { if (a !== b) { bad++; console.log('FAIL', n, a, 'expected', b); } };
+const s = a => a.slice().sort().join();
+ok('27 hormones', E.H.length, 27); ok('names once', new Set(E.H.map(h => h.name)).size, 27);
+[['balance', 'ADH,Aldosterone,Calcitonin,Parathormone,Insulin,Glucagon'], ['metab', 'GH,Thyroxine,Cortisone,Corticosterone,Insulin'], ['mammary', 'Estrogen,Progesterone,Prolactin,Oxytocin'], ['male', 'FSH,LH,Testosterone,Androsterone'], ['female', 'FSH,LH,Estrogen'], ['preg', 'Progesterone,Relaxin,Oxytocin'], ['digest', 'Gastrin,Secretin,Cholecystokinin'], ['impulse', 'Aldosterone,Parathormone,Calcitonin']].forEach(([g, l]) => ok('book group ' + g, s(E.inGroup(g)), s(l.split(','))));
+const tr = t => s(E.H.filter(h => h.trigger === t).map(h => h.name));
+ok('TSH', tr('hormone:TSH'), 'Thyroxine'); ok('FSH', tr('hormone:FSH'), 'Estrogen'); ok('LH', tr('hormone:LH'), 'Androsterone,Progesterone,Testosterone'); ok('ACTH', tr('hormone:ACTH'), 'Corticosterone,Cortisone'); ok('nerve', tr('nerve'), 'Adrenaline,Noradrenaline'); ok('calcium', tr('level:calcium'), 'Calcitonin,Parathormone'); ok('glucose', tr('level:glucose'), 'Glucagon,Insulin');
+P.HORMONES.forEach(h => ok('pituitary ' + h[1], E.by(h[1]).source.includes(h[3]))); A.HORMONES.filter(h => h[2] !== 'sex hormones').forEach(h => ok('adrenal ' + h[0], E.by(h[0]).source, 'adrenal ' + h[1]));
+E.H.forEach(h => ok('clue does not name ' + h.name, h.clue.toLowerCase().includes(h.name.toLowerCase()), false)); ok('CCK has two targets', E.GI.cck.to.length, 2); ok('gastrin returns to the stomach', E.GI.gastrin.to[0], E.GI.gastrin.from);
+console.log(bad ? 'FAILED' : 'ALL PASS'); process.exit(bad);
