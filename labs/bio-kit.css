@@ -77,3 +77,5 @@ section.cl-cols > .cl-steps { padding-top: 12px !important; }
 .bk-adh { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin-top: 4px; }
 .bk:has([data-c=gh]) .bk-tasks { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .bk:has([data-c=gh]) svg:not(.ci) { max-height: 25vh; } .bk:has([data-c=gh]) .bk-tasks li { padding: 2px 6px; font-size: 12px; } }
+.bk-opts--4 { grid-template-columns: 1fr 1fr; }
+.bk-na { border-collapse: collapse; margin: 6px 0 4px; min-width: 190px; } .bk-na th, .bk-na td { border: 2px solid #22375C; padding: 2px 14px; text-align: center; background: #fff; color: #22375C; font: 700 14px/1.4 "DM Sans", sans-serif; }
