@@ -1,0 +1,11 @@
+const E = require('../labs/pituitary-engine.js'), H = require('../labs/hormone-engine.js'); let bad = 0; const ok = (n, a, b = true) => { if (a !== b) { bad++; console.log('FAIL', n, a, 'expected', b); } };
+const by = l => E.HORMONES.filter(h => h[3] === l).map(h => h[1]).join();
+ok('posterior stores two (p. 67–68)', by('posterior'), 'ADH,Oxytocin'); ok('anterior (p. 66–67)', by('anterior'), 'GH,TSH,ACTH,Prolactin,FSH,LH');
+const map = H.GLANDS[0][2].join(' '); E.HORMONES.forEach(h => ok('on the body map: ' + h[1], map.includes(h[1])));
+ok('child +', E.gh('child', 1).name, 'Gigantism'); ok('child −', E.gh('child', -1).name, 'Dwarfism'); ok('adult +', E.gh('adult', 1).name, 'Acromegaly'); ok('adult height fixed', E.gh('adult', 1).height, 1); ok('no named case', E.gh('adult', -1).name, null);
+const [l, n, h] = [-1, 0, 1].map(E.adh);
+ok('ADH up: less urine', h.urine < n.urine && n.urine < l.urine); ok('ADH up: urine osmolarity up (p. 68)', h.urineOsm > n.urineOsm && n.urineOsm > l.urineOsm); ok('ADH up: blood osmolarity down', h.bloodOsm < n.bloodOsm); ok('ADH up: pressure up', h.pressure > 0); ok('low ADH', l.name, 'Diabetes insipidus'); ok('water balance', [l, n, h].every(x => x.back + x.urine === 10));
+let s = E.release(E.cell()); ok('nothing to release yet', s.blood, 0); s = E.make(s); ok('stored', s.stored, E.MAX); s = E.cut(s); s = E.release(s); ok('the store still empties once', s.blood, E.MAX); s = E.release(E.make(s)); ok('no refill after the cut', s.blood, 0);
+const at = (k, x) => { const g = E.GROWTH[k]; for (let i = 1; i < g.length; i++) if (g[i][0] >= x) { const [a, b] = [g[i - 1], g[i]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } };
+ok('childhood faster than puberty (book answer b)', Math.max(at('f', 1.5), at('m', 1.5)) > 7.5); ok('girls spurt first', at('f', 12) > at('m', 12)); ok('boys later', at('m', 14) > at('f', 14));
+console.log(bad ? 'FAILED' : 'ALL PASS'); process.exit(bad);
