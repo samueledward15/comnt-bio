@@ -25,7 +25,7 @@
   }
   function gland(svg, tx, s, on) {
     const g = el('g', { transform: `translate(${tx})scale(${s})` }, svg);
-    Object.keys(P).forEach(k => path(g, P[k][0], P[k][1], { 'data-k': k, class: 'bk-gl' + (on === k ? ' is-on' : '') })); texture(g); return g;
+    Object.keys(P).forEach(k => path(g, P[k][0], P[k][1], { 'data-k': k, class: 'bk-gl' + (on === k ? ' is-on' : '') })); texture(g); if (P[on]) path(g, P[on][0], 'none', { stroke: '#7B3FA0', 'stroke-width': 5.5, 'pointer-events': 'none' }); return g;
   }
   /* ---------- parts ---------- */
   const PT = {
@@ -111,7 +111,7 @@
     const bar = box.appendChild(h('<div class="bk-bar"></div>')), read = box.appendChild(h('<div class="bk-read" aria-live="polite"></div>'));
     const AX = 'M196 74C200 120 190 150 192 186S204 230 212 246', slot = i => ({ x: 192 + i % 3 * 20, y: 246 + (i / 3 | 0) * 17 });
     function scene(a, t) { svg.textContent = '';
-      path(svg, 'M70 20C130 2 270 2 340 20C332 72 250 80 232 104C224 130 224 150 232 172C296 176 316 214 306 254C296 298 246 312 200 306C152 300 132 270 142 226C148 196 160 184 166 172C172 150 172 130 160 104C140 80 78 70 70 20Z', NEURO);
+      path(svg, 'M70 20C130 2 270 2 340 20C332 72 250 80 232 104C224 130 224 150 232 172C296 176 316 214 306 254C296 288 246 300 200 298C152 294 132 268 142 226C148 196 160 184 166 172C172 150 172 130 160 104C140 80 78 70 70 20Z', NEURO);
       path(svg, 'M70 20C130 2 270 2 340 20C334 58 288 72 254 86H142C112 72 76 58 70 20Z', HYPO);
       { const m = A.pen(svg, 3); m.s('M96 34C110 24 126 28 134 36M262 26C278 20 296 26 306 34', '#DB9183', 4); [[110, 46], [290, 46], [258, 60]].forEach(p => { m.s(`M${p[0] - 13} ${p[1] - 6}L${p[0]} ${p[1]}L${p[0] + 12} ${p[1] - 8}M${p[0]} ${p[1]}L${p[0] - 8} ${p[1] + 11}`, '#C67A6D', 3); m.o(p[0], p[1], 5.500, 5.500, '#C67A6D', 0); }); m.s('M178 100C182 130 172 160 160 190C152 220 160 250 170 268M214 100C212 130 220 170 244 186C270 206 274 236 262 262M222 110C222 150 236 172 262 186C288 204 290 230 284 250', '#8DBBE0', 3); }
       const ves = tube(svg, 'M130 296H400', 24, '#F2A09A'); A.rbc(svg, 140, 390, 296, 4, .3, 6); text(svg, 402, 326, 'Blood capillary', 'end', 'fill:' + K.blood);

@@ -93,3 +93,38 @@ section.cl-cols > .cl-steps { padding-top: 12px !important; }
   .cl-predict > .bk-real { grid-row: 1 / span 6; margin: 0; max-width: none; }
   .cl-predict > .bk-real img { width: auto; max-width: 100%; max-height: 52vh; }
 }
+/* ---------- exams ---------- */
+.ex { padding: 12px; background: #fff; }
+.ex h3 { margin: 0 0 8px; font: 800 22px/1.2 "Baloo Bhaijaan 2", "DM Sans", sans-serif; }
+.ex .ar { direction: rtl; text-align: right; font-family: var(--cl-ar, "IBM Plex Sans Arabic"), sans-serif; line-height: 1.7; }
+.ex-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font: 600 15px/1.2 "DM Sans", sans-serif; }
+.ex-bar { flex: 1; height: 10px; border: 2px solid #22375C; border-radius: 9px; overflow: hidden; background: #fff; } .ex-bar i { display: block; height: 100%; background: #7BB526; }
+.ex-time { display: inline-flex; align-items: center; gap: 4px; min-width: 66px; font-variant-numeric: tabular-nums; } .ex-time.is-low { color: #C4252F; }
+.ex-flag { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; min-height: 34px; } .ex-flag[aria-pressed="true"] { background: #F39A1E; color: #22375C; }
+.ex-stem { margin: 0 0 10px; font: 700 17px/1.45 "DM Sans", sans-serif; }
+.ex-opts { display: grid; gap: 7px; }
+.ex-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 2.5px solid #22375C; border-radius: 15px; background: #fff; color: #22375C; text-align: left; font: 600 15.5px/1.35 "DM Sans", sans-serif; }
+button.ex-opt { cursor: pointer; } .ex-opt > b { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 2.5px solid currentColor; border-radius: 50%; font-size: 13px; } .ex-opt > span { flex: 1; } .ex-opt em { font: 600 12.5px/1 "DM Sans", sans-serif; }
+.ex-opt[aria-checked="true"] { background: #22375C; color: #fff; }
+.ex-opt.is-ok { background: #2C9B5E; color: #fff; border-color: #22375C; } .ex-opt.is-no { background: #EF8575; }
+.ex button:focus-visible, .ex a:focus-visible, .ex-write:focus-visible { outline: 3px solid #7B3FA0; outline-offset: 2px; }
+.ex-fig { background: #F0F7E1; border: 3px solid #22375C; border-radius: 16px; padding: 8px; margin-bottom: 10px; } .ex-fig[hidden] { display: none; }
+.ex .ex-fig svg:not(.ci) { max-height: 30vh; } .ex-fig[data-f="photo"], .ex-fig[data-f="table"] { padding: 0; border: 0; background: none; } .ex-fig .bk-real { margin: 0; } .ex-fig .bk-real img { max-height: 28vh; width: auto; max-width: 100%; margin: 0 auto; }
+.ex-table { width: 100%; border-collapse: collapse; font: 600 15px/1.35 "DM Sans", sans-serif; } .ex-table th, .ex-table td { border: 2.5px solid #22375C; padding: 7px 10px; text-align: left; } .ex-table thead th { background: #22375C; color: #fff; } .ex-table tbody th { background: #F0F7E1; }
+.ex-flow { display: flex; flex-direction: column; align-items: center; gap: 4px; } .ex-box { padding: 7px 16px; border: 2.5px solid #22375C; border-radius: 12px; background: #fff; font: 700 15px/1.2 "DM Sans", sans-serif; } .ex-arrow { display: inline-flex; align-items: center; gap: 6px; font: 700 15px/1 "DM Sans", sans-serif; color: #7B3FA0; } .ex .ex-arrow svg { width: 20px; height: 26px; }
+.ex-seeds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .ex-seeds figure { margin: 0; text-align: center; font: 600 13px/1.2 "DM Sans", sans-serif; } .ex-seeds figure b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 2px 4px 2px 0; border-radius: 50%; background: #22375C; color: #fff; } .ex-seeds figure span { display: block; }
+.ex-light { display: flex; align-items: center; gap: 8px; font: 700 14px/1 "DM Sans", sans-serif; } .ex .ex-light svg { width: 110px; height: 26px; margin: 0; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 7px; } .ex-n { position: relative; min-height: 44px; border: 2.5px solid #22375C; border-radius: 12px; background: #fff; color: #22375C; font: 700 15px/1 "DM Sans", sans-serif; cursor: pointer; }
+.ex-n.is-done { background: #22375C; color: #fff; } .ex-n.is-flag::after { content: ""; position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border-radius: 50%; background: #F39A1E; border: 2.5px solid #22375C; }
+.ex-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; font: 600 13.5px/1 "DM Sans", sans-serif; } .ex-key i { width: 16px; height: 16px; border: 2.5px solid #22375C; border-radius: 5px; margin-left: 8px; } .ex-key i:first-child { margin-left: 0; } .ex-key i.is-done { background: #22375C; } .ex-key i.is-flag { border-radius: 50%; background: #F39A1E; }
+.ex-left { margin: 4px 0 10px; } .ex-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; } .ex-facts li { padding: 6px 14px; border: 2.5px solid #22375C; border-radius: 999px; background: #F0F7E1; }
+.ex-res { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; } .ex-mark { flex: none; text-align: center; padding: 8px 16px; border: 3px solid #22375C; border-radius: 18px; background: #EFD349; } .ex-mark b { display: block; font: 800 34px/1.1 "Baloo Bhaijaan 2", "DM Sans", sans-serif; } .ex-mark small { font-size: 17px; } .ex-mark span { font-weight: 700; }
+.ex-les { display: grid; gap: 7px; margin-bottom: 12px; font: 600 14.5px/1.2 "DM Sans", sans-serif; } .ex-les > div { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(40px, 1fr) 34px 48px; align-items: center; gap: 8px; } .ex-les .is-weak .ex-bar i { background: #EF8575; } .ex-les a, .ex-from { color: #22375C; font-weight: 700; } .ex-from { margin-left: auto; font-size: 13.5px; }
+.ex-tag { padding: 5px 12px; border: 2.5px solid #22375C; border-radius: 999px; font-size: 13.5px; background: #F0F7E1; } .ex-tag.is-ok { background: #2C9B5E; color: #fff; } .ex-tag.is-no { background: #EF8575; }
+.ex-why { margin-top: 8px; padding: 9px 13px; border: 2.5px dashed #22375C; border-radius: 14px; background: #F0F7E1; }
+.ex-nav { margin-top: 10px; } .ex-write { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2.5px solid #22375C; border-radius: 14px; font: 500 16px/1.5 "DM Sans", sans-serif; color: #22375C; resize: vertical; }
+.ex-model { margin-top: 10px; padding: 10px 14px; border: 2.5px dashed #22375C; border-radius: 14px; background: #F0F7E1; } .ex-model h4 { margin: 0 0 8px; font: 700 15px/1.3 "DM Sans", sans-serif; } .ex-model label { display: flex; gap: 10px; margin-bottom: 8px; font: 600 15px/1.45 "DM Sans", sans-serif; cursor: pointer; } .ex-model input { flex: none; width: 22px; height: 22px; accent-color: #2C9B5E; } .ex-pts { margin: 0; }
+@media (min-width: 900px) { .ex-q.has-fig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; } .ex .ex-fig svg:not(.ci) { max-height: 40vh; } .ex-fig { margin: 0; } .ex-fig .bk-real img { max-height: 40vh; } .ex .ex-light svg { width: 130px; } }
+@media (max-width: 420px) { .ex-les > div { grid-template-columns: minmax(0, 1.4fr) minmax(30px, .8fr) 32px 46px; font-size: 13.5px; } .ex-facts li { padding: 6px 11px; } }
+.ex-light.is-right { flex-direction: row-reverse; justify-content: flex-start; }
+@media (max-width: 420px) { .ex-nav { flex-wrap: nowrap; gap: 5px; } .ex-nav .bk-pill { padding: 0 9px; font-size: 13px; } }

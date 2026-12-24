@@ -113,14 +113,14 @@
   function adrenalCut(m, on) { // capsule, cortex in three bands, medulla with its vein
     const C = on === 'cortex' ? ['#A7D65A', '#8CC63F', '#7BB526'] : ['#FBE1A0', '#EFD349', '#E3B92F'], D = on === 'medulla' ? ['#A7D65A', '#7BB526'] : ['#D9675C', '#B9484A'];
     const g1 = el('g', { 'data-k': 'cortex', class: 'bk-gl' }, m.g), a = pen(g1, m.sw); a.n(OUTA, C[1]); a.c(OUTA, q => { q.s(OUTA, C[0], 18); q.t('translate(210 150) scale(.74) translate(-210 -150)', z => z.s(OUTA, C[2], 16)); for (let i = 0; i < 13; i++) q.s(`M${108 + i * 17} 250L${156 + i * 9} ${160}`, C[0], 1.8); }); a.f(OUTA, 'none');
-    const g2 = el('g', { 'data-k': 'medulla', class: 'bk-gl' }, m.g), c = pen(g2, m.sw); c.n(INNA, D[0]); c.c(INNA, q => { for (let i = 0; i < 26; i++) q.o(150 + i * 47 % 124, 122 + i * 29 % 74, 5, 4, D[1], 0); }); c.f(INNA, 'none');
+    const g2 = el('g', { 'data-k': 'medulla', class: 'bk-gl' }, m.g), c = pen(g2, m.sw); c.n(INNA, D[0]); c.c(INNA, q => { for (let i = 0; i < 70; i++) { const r = 74 * Math.sqrt((i + .5) / 70), a = i * 2.39996; q.o(210 + r * Math.cos(a), 166 + r * .8 * Math.sin(a), 4.4, 3.6, D[1], 0); } }); c.f(INNA, 'none');
   }
 
   /* stomach, duodenum, pancreas (and liver with gallbladder) in their real places, in a 420 x 356 frame; hit = the gallbladder squeezes */
   const DU = 'M194 157C158 148 134 158 134 192V268C134 306 156 318 200 316H236', PDUCT = 'M366 207C318 222 268 228 226 238C196 246 180 248 158 246', BDUCT = 'M112 136C150 118 178 134 176 176C174 214 178 232 158 244';
   function gut(g, opt) {
     const m = pen(g, 3), line = (d, w, c) => m.s(d, c, w), o = opt || {}, out = {};
-    if (o.liver) { m.t('translate(2 6) scale(.53)', q => liver(pen(q.g, 5.6))); line(BDUCT, 13, INK); out.bile = line(BDUCT, 7, '#BFD98A'); }
+    if (o.liver) { m.t('translate(2 6) scale(.53)', q => liver(pen(q.g, 5.6))); line(BDUCT, 13, INK); out.bile = line(BDUCT, 7, o.bile || '#BFD98A'); }
     m.t('translate(146 190) scale(.56 .37)', q => pancreas(pen(q.g, 6.4))); line(PDUCT, 9, INK); out.duct = line(PDUCT, 4.4, '#FFF3DA');
     if (o.liver) { const q = o.squeeze || 1; m.t(`translate(112 136) scale(${q} ${.5 + q / 2}) translate(-112 -136)`, x => { const b = 'M118 128C130 136 122 152 112 166C102 182 84 196 68 186C52 176 58 154 74 144C90 134 104 122 118 128Z'; solid(x, b, '#7DB04A', '#5C8A30', '', y => y.s('M70 162C76 152 88 146 98 142', '#CDE59E', 5)); }); }
     line(DU, 42, INK); line(DU, 36, '#EE9D8E'); line(DU, 22, '#FFD9CC'); for (let i = 0; i < 9; i++) { const y = 186 + i * 13; if (y > 238 && y < 254) continue; line(`M${124 + (i % 2) * 2} ${y}h${i % 2 ? 8 : 6}M144 ${y + 5}h-6`, 2.4, '#D9776A'); }

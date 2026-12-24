@@ -163,6 +163,6 @@
   }
   const KIND = { seedling, seedlab, eight };
   const mountIn = root => root.querySelectorAll('[data-bk]').forEach(n => { if (n.dataset.on) return; n.dataset.on = 1; (KIND[n.dataset.bk] || (() => {}))(n); });
-  window.BioKit = { mountIn, KIND, el, h, C, calm };
+  window.BioKit = { mountIn, KIND, el, h, C, calm, seedling: draw };
   document.addEventListener('DOMContentLoaded', () => mountIn(document));   // after every kit has registered its widgets
 })();

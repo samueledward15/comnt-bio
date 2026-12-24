@@ -27,18 +27,18 @@
     const line = (d, w, c, o) => el('path', Object.assign({ d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, o || {}), svg);
     const lab = (x, y, s, an, st) => tag(svg, x, y, s, an, st);
     const scene = t => { svg.textContent = ''; const r = E.GI[k], hit = t > .5, cck = k === 'cck', gas = k === 'gastrin';
-      A.gut(svg, { liver: true, squeeze: cck && hit ? .84 + .07 * Math.cos(t * 40) : 1 });
+      A.gut(svg, { liver: true, bile: cck && hit ? '#5E9A2F' : '', squeeze: cck && hit ? .84 + .07 * Math.cos(t * 40) : 1 });
       /* food */
       const f = cl(t / .16), food = f < 1 ? { x: 263, y: 6 + f * 70 } : { x: 300, y: 140 }; if (f < 1) el('circle', { cx: food.x, cy: food.y, r: 8, fill: '#C98A3B', stroke: K.ink, 'stroke-width': 2.4 }, svg); else [[286, 150, 9], [304, 154, 11], [322, 148, 9], [306, 138, 7]].forEach(c => el('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#C98A3B', stroke: K.ink, 'stroke-width': 2.2 }, svg));
       /* blood vessels: only the ones this hormone uses */
-      const vs = gas ? ['M226 172C236 214 408 226 408 134C408 108 398 96 370 96'] : cck ? ['M196 326C226 356 316 352 304 246', 'M118 246C98 238 104 208 98 178'] : ['M196 326C226 356 316 352 304 246'], v = vs.map(d => { const q = tube(svg, d, 16, RED); return q; });
+      const vs = gas ? ['M226 172C236 214 408 226 408 134C408 108 398 96 370 96'] : cck ? ['M196 326C226 356 316 352 304 246', 'M118 250C96 244 106 212 102 176'] : ['M196 326C226 356 316 352 304 246'], v = vs.map(d => { const q = tube(svg, d, 16, RED); return q; });
       const run = (pa, a, b, col, n, rr) => { for (let i = 0; i < n; i++) { const u = cl((t - a) / (b - a) * (1 + .1 * n) - i * .1); if (u > 0 && u < 1) { const c = dot(svg, along(pa, u), rr || 5, col); } } };
       /* the endocrine cells */
       const src = gas ? [[212, 168], [222, 170], [232, 172]] : [[190, 326], [201, 327], [212, 327]]; src.forEach(c => el('circle', { cx: c[0], cy: c[1], r: 5.4, fill: K.sec, stroke: K.ink, 'stroke-width': 2 }, svg)); if (cck) [[122, 256], [122, 268]].forEach(c => el('circle', { cx: c[0], cy: c[1], r: 5.4, fill: K.sec, stroke: K.ink, 'stroke-width': 2 }, svg));
       v.forEach(x => run(x, .18, .55, K.sec, 8, 4.6));
       if (hit) { if (gas) for (let i = 0; i < 12; i++) { const u = cl((t - .5) / .4 - i * .03); if (u > 0) dot(svg, { x: 360 - u * (22 + i % 4 * 15), y: 66 + i * 7 + u * 20 }, 4.4, K.juice); }
-        else { line(pd, 4.4, K.juice, { opacity: .9 }); const pr = line(pd, .1, 'none'); run(pr, .5, 1.05, K.juice, 9); for (let i = 0; i < 7; i++) { const u = cl((t - .66) / .3 - i * .05); if (u > 0) dot(svg, { x: 134 + (i % 3 - 1) * 6, y: 250 + u * (8 + i * 7) }, 4.2, i % 2 && cck ? BILE : K.juice); } if (cck) { line(bd, 7, '#5E9A2F'); run(line(bd, .1, 'none'), .5, 1.05, '#D8F0A8', 9, 3.6); } } }
-      lab(64, 66, 'Liver'); lab(318, 112, 'Stomach'); lab(262, 262, 'Pancreas'); lab(4, 208, 'Gallbladder', 'start'); lab(106, 326, 'Duodenum', 'end'); };
+        else { line(pd, 4.4, K.juice, { opacity: .9 }); const pr = line(pd, .1, 'none'); run(pr, .5, 1.05, K.juice, 9); for (let i = 0; i < 7; i++) { const u = cl((t - .66) / .3 - i * .05); if (u > 0) dot(svg, { x: 134 + (i % 3 - 1) * 6, y: 250 + u * (8 + i * 7) }, 4.2, i % 2 && cck ? BILE : K.juice); } if (cck) for (let i = 0; i < 9; i++) { const u = cl((t - .5) / .5 * 1.9 - i * .1), q = along(line(bd, .1, 'none'), u); if (u > 0 && u < 1 && !(q.y > 132 && q.y < 184 && q.x > 150)) dot(svg, q, 3.6, '#D8F0A8'); }  } }
+      lab(64, 66, 'Liver'); lab(318, 112, 'Stomach'); lab(262, 262, 'Pancreas'); lab(2, 212, 'Gallbladder', 'start', 'font-size:14px'); lab(106, 326, 'Duodenum', 'end'); };
     const set = tabs(box, [['gastrin', 'Gastrin'], ['secretin', 'Secretin'], ['cck', 'Cholecystokinin']], x => { k = x; if (!read) return; say(); stop(); stop = play(scene, 4600, () => {}); }); const bar = box.appendChild(h(`<div class="bk-bar"><button type="button" class="bk-pill bk-pill--go">${I.line('play')} Food arrives</button></div>`)); read = box.appendChild(h('<div class="bk-read" aria-live="polite"></div>'));
     const say = () => { read.innerHTML = `<b class="v">${GW[k][0]}</b><span class="ar">${GW[k][1]}</span>`; }; bar.addEventListener('click', e => { if (!e.target.closest('button')) return; stop(); stop = play(scene, 4600, () => {}); });
     box.querySelector('[data-k=gastrin]').setAttribute('aria-pressed', true); say(); scene(.3);

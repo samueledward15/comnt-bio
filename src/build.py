@@ -3,7 +3,7 @@ Run: python3 src/build.py   Book: El-Moasser Biology 2026, main book; printed pa
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH = {
-  2: dict(icon='gland', title='Ch 2 · Hormonal Coordination in Living Organisms', sub='{n} lessons · experiments you run yourself',
+  2: dict(icon='gland', title='Ch 2 · Hormonal Coordination in Living Organisms', sub='7 lessons and an exam · experiments you run yourself',
           lead='كل تجربة هنا بتتحسب بجد: غيّر الضوء أو الهرمون وشوف الجسم بيرد إزاي. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
           lessons=[  # (id, number, title, source file, printed pages)
     ('l21', '2-1', 'Plant Hormones (Auxins)', 'ch2-l21.html', '58–60'),
@@ -12,7 +12,8 @@ CH = {
     ('l24', '2-4', 'The Thyroid &amp; Parathyroid Glands', 'ch2-l24.html', '71–78'),
     ('l25', '2-5', 'The Adrenal Glands', 'ch2-l25.html', '79–82'),
     ('l26', '2-6', 'The Pancreas &amp; Blood Sugar', 'ch2-l26.html', '82–86'),
-    ('l27', '2-7', 'Sex Glands, Digestive Hormones &amp; Chapter Map', 'ch2-l27.html', '86–95')]),
+    ('l27', '2-7', 'Sex Glands, Digestive Hormones &amp; Chapter Map', 'ch2-l27.html', '86–95'),
+    ('x2', 'Exam', 'Chapter 2, Papers A and B', 'ch2-exam.html', '57–95')]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'
