@@ -14,14 +14,14 @@ def hipcls(p):
     x=np.abs(p[...,0]); y=p[...,1]; z=p[...,2]; k=np.full(x.shape,'ischium',dtype=object)
     k[z>A[2]+8]='ilium'; k[(y<-80)&(x<48)&(z<A[2]+40)]='pubis'; k[(y<A[1]-16)&(z<=A[2]+8)&(z>A[2]-16)]='pubis'
     k[(k=='pubis')&(z<A[2]-36)&(y>-112)]='ischium'; return k
-def go2(n,scene,R,cls,px,cut=None,**kw):
+def go2(n,scene,R,cls,px,cut=None,names=('ilium','ischium','pubis'),**kw):
     r=render(scene,R,px,box=kw.pop('box',None)); H,W=r['i'].shape; yy,xx=np.mgrid[0:H,0:W]; s=r['s']; P=np.stack([(xx-r['pad'])/s+r['lo'][0],(yy-r['pad'])/s+r['lo'][1],r['z']/s],-1)@R; new=np.full((H,W),-1,np.int32); keys=[]
     for j,k in enumerate(r['keys']):
         m=r['i']==j
         if cut and k in cut: m=m&cut[k](P)
         if k in cls:
             q=cls[k](P)
-            for c in ('ilium','ischium','pubis'):
+            for c in names:
                 if c not in keys: keys.append(c)
                 new[m&(q==c)]=keys.index(c)
         else: keys.append(k); new[m]=len(keys)-1

@@ -276,3 +276,13 @@ assets/BodyParts3D_data/stl/FMA66326.stl
 assets/BodyParts3D_data/stl/FMA3736.stl
 assets/BodyParts3D_data/stl/FMA3768.stl
 assets/BodyParts3D_data/stl/FMA7394.stl
+assets/BodyParts3D_data/stl/FMA52780.stl
+assets/BodyParts3D_data/stl/FMA71704.stl
+assets/BodyParts3D_data/stl/FMA55099.stl
+assets/BodyParts3D_data/stl/FMA7409.stl
+assets/BodyParts3D_data/stl/FMA7163.stl
+assets/BodyParts3D_data/stl/FMA22558.stl
+assets/BodyParts3D_data/stl/FMA258847.stl
+assets/BodyParts3D_data/stl/FMA45957.stl
+assets/BodyParts3D_data/stl/FMA45960.stl
+assets/BodyParts3D_data/stl/FMA38928.stl

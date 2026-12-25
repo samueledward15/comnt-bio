@@ -276,3 +276,13 @@ FMA66326	pulmonary artery
 FMA3736	ascending aorta
 FMA3768	arch of aorta
 FMA7394	trachea
+FMA52780	ear
+FMA71704	set of nasal cartilages
+FMA55099	thyroid cartilage
+FMA7409	bronchus
+FMA7163	skin
+FMA22558	right soleus
+FMA258847	right calcaneal tendon
+FMA45957	medial head of right gastrocnemius
+FMA45960	lateral head of right gastrocnemius
+FMA38928	right rectus femoris
