@@ -1,0 +1,10 @@
+const E = require('../labs/skeleton-engine.js'); let bad = 0; const ok = (n, a, b = true) => { if (a !== b) { bad++; console.log('FAIL', n, a, 'expected', b); } };
+ok('33 vertebrae', E.REG.reduce((a, r) => a + r[2], 0), 33); ok('26 bones', E.sum(E.AXIAL.column), 26); ok('and by region', E.REG.reduce((a, r) => a + r[3], 0), 26);
+ok('p. 14: 29, 26, 25, 80', [E.sum(E.AXIAL.skull), E.sum(E.AXIAL.column), E.sum(E.AXIAL.cage), E.sum(E.AXIAL)].join(), '29,26,25,80');
+ok('p. 14: 4, 60, 2, 60, 126', [E.sum(E.APP.pectoral), E.sum(E.APP.upper), E.sum(E.APP.pelvic), E.sum(E.APP.lower), E.sum(E.APP)].join(), '4,60,2,60,126'); ok('206', E.sum(E.AXIAL) + E.sum(E.APP), 206);
+ok('p. 16 arrangement', E.REG.map(r => { const q = E.region(E.number(r[0], 1)); return q.from + ':' + q.to; }).join(' '), '1:7 8:19 20:24 25:29 30:33');
+ok('p. 19: no. 17 is the 10th thoracic', E.region(17).key + E.region(17).nth, 'thoracic10'); ok('17 is the middle of 33', (33 + 1) / 2, 17); ok('4 is the middle of the neck', (7 + 1) / 2, 4);
+ok('p. 20: ribs 11 and 12 on 18 and 19', E.rib(11).vertebra + ',' + E.rib(12).vertebra, '18,19'); ok('two floating pairs', [...Array(12)].filter((_, i) => E.rib(i + 1).floating).length, 2);
+ok('p. 21 q3: two below the vertebra of rib 12… vertebra under rib 11 + 2', E.region(E.rib(11).vertebra + 2).key + E.region(E.rib(11).vertebra + 2).nth, 'lumbar1');
+ok('fused', [24, 25, 33].map(n => E.region(n).fused).join(), 'false,true,true'); ok('curves', Object.values(E.CURVE).join(), 'anterior,posterior,anterior,posterior');
+console.log(bad ? 'FAILED' : 'ALL PASS'); process.exit(bad);
