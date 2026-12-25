@@ -190,7 +190,7 @@
         const c = folderById(cid); if (!c) return '';
         const p = folderProgress(c);
         const st = p && p.n === p.total && p.total ? `<span class="cn-state cn-state--done">${ICO.check}</span>` : p && p.n ? `<span class="cn-state cn-state--go">${ICO.play}</span>` : '<span class="cn-state"></span>';
-        return `<li><a class="cn-row" href="#f-${c.id}"><span class="cn-num">${pic(c.icon)}</span><span><b>${esc(c.title)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ''}${p && p.total ? meter(p) : ''}</span>${st}</a></li>`;
+        return `<li><a class="cn-row" href="${c.href || '#f-' + c.id}"><span class="cn-num">${pic(c.icon)}</span><span><b>${esc(c.title)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ''}${p && p.total ? meter(p) : ''}</span>${st}</a></li>`;
       }).join('') + (f.soonRows || []).map(r => `<li><span class="cn-row cn-row--soon"><span class="cn-num">${esc(r.num || '')}</span><span><b>${esc(r.title)}</b><small>${T.soon}</small></span><span class="cn-state"></span></span></li>`).join('');
     } else if (f.unit) {
       const u = unitById(f.unit);

@@ -3,6 +3,21 @@ Run: python3 src/build.py   Book: El-Moasser Biology 2026, main book; printed pa
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH = {
+  1: dict(icon='bone', title='Ch 1 · Support &amp; Movement in Living Organisms', sub='New step-by-step lessons · the first version is still here',
+          lead='إيه اللي بيخلّي الشجرة واقفة، وإيه اللي بيحرّك إيدك؟ الدروس دي بتتعمل من جديد خطوة بخطوة، ولحد ما تخلص، كل الفصل موجود في النسخة الأولى تحت.',
+          lessons=[
+    ('l11', '1-1', 'Support in Plants', 'ch1-l11.html', '9–13'),
+    ('l12', '1-2', 'The Axial Skeleton', 'ch1-l12.html', '13–21'),
+    ('l13', '1-3', 'The Appendicular Skeleton', 'ch1-l13.html', '22–29'),
+    ('l14', '1-4', 'Cartilages, Joints, Ligaments &amp; Tendons', 'ch1-l14.html', '29–35'),
+    ('l15', '1-5', 'Movement in Plants', 'ch1-l15.html', '36–41'),
+    ('l16', '1-6', 'The Muscular System', 'ch1-l16.html', '42–47'),
+    ('l17', '1-7', 'The Nerve Impulse &amp; the Muscle', 'ch1-l17.html', '47–51'),
+    ('l18', '1-8', 'Muscle Contraction &amp; Fatigue', 'ch1-l18.html', '52–56'),
+    ('x1', 'Exam', 'Chapter 1, Papers A and B', 'ch1-exam.html', '9–56')],
+          extra='''    <section class="cl-folder" data-id="ch1old" data-icon="bone" data-href="v1/"
+             data-title="Chapter 1 · the first version" data-sub="The whole chapter: 29 labs, games and flashcards"></section>
+'''),
   2: dict(icon='gland', title='Ch 2 · Hormonal Coordination in Living Organisms', sub='7 lessons and an exam · experiments you run yourself',
           lead='كل تجربة هنا بتتحسب بجد: غيّر الضوء أو الهرمون وشوف الجسم بيرد إزاي. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
           lessons=[  # (id, number, title, source file, printed pages)
@@ -28,7 +43,7 @@ for n, c in CH.items():
            data-sub="{c['sub'].format(n=len(L))}"
            data-lead="{c['lead']}">
 
-{body}  </section>
+{body}{c.get('extra', '')}  </section>
   <!-- CH{n}:END -->'''
     s = re.sub(rf'<!-- CH{n}:START.*?<!-- CH{n}:END -->', lambda m: folder, s, flags=re.S)
     print(f'Chapter {n}: {sum(ex(l[3]) for l in L)}/{len(L)} lessons built')
