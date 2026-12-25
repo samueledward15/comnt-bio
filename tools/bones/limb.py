@@ -1,6 +1,6 @@
 from l3 import *
-Rr=lambda n:f'right {n}'; pick=lambda pat:[x for x in ID if re.search(pat,x) and 'left' not in x]
-CARP=pick('scaphoid|lunate|triquetral|pisiform|trapezi|trapezoid|capitate|hamate'); MC=pick('metacarpal'); PH=pick('finger|thumb'); TAR=pick('talus|calcaneus|navicular|cuboid|cuneiform'); MT=pick('metatarsal'); TO=pick(' toe$')
+Rr=lambda n:f'right {n}'; pick=lambda pat:[x for x in ID if re.search(pat,x) and 'left' not in x and not re.search('hallucis|digit|lumbrical|interosse',x)]
+CARP=pick('scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate'); MC=pick('metacarpal'); PH=pick('finger|thumb'); TAR=pick('talus|calcaneus|navicular|cuboid|cuneiform'); MT=pick('metatarsal'); TO=pick(' toe$')
 assert [len(x) for x in (CARP,MC,PH,TAR,MT,TO)]==[8,5,14,7,5,14],[len(x) for x in (CARP,MC,PH,TAR,MT,TO)]
 sh=lambda l,p:[(f'{p}{i}',[x]) for i,x in enumerate(l)]
 
