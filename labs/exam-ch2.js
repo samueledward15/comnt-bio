@@ -82,21 +82,6 @@
       ['l23', 'Compare diabetes insipidus and diabetes mellitus: the hormone, and the glucose of the blood.', ['Insipidus: hyposecretion of ADH; the glucose is normal.', 'Mellitus: a disturbance of insulin; the glucose is above normal.']]
     ]
   };
-  const PLACE = [2, 0, 3, 1, 1, 3, 0, 2, 3, 2, 1, 0];
-  let c = 0;
-  const make = (rows, form) => rows.map((q, i) => {
-    const x = q[4] || {}, keep = x.r != null; let opts = q[2], right = x.r;
-    if (!keep) { right = PLACE[c++ % PLACE.length]; opts = q[2].slice(1); opts.splice(right, 0, q[2][0]); }
-    return { id: form + (i + 1), lesson: q[0], q: q[1], opts, right, why: q[3], fig: x.fig || null };
-  });
-  const FORMS = { A: make(A, 'A'), B: make(B, 'B') };
-  /* marks: total, and right / out of for every lesson */
-  function mark(form, ans) {
-    const by = {}; let right = 0, empty = 0;
-    FORMS[form].forEach((q, i) => { const b = by[q.lesson] = by[q.lesson] || { right: 0, of: 0 }; b.of++; if (ans[i] == null) empty++; if (ans[i] === q.right) { b.right++; right++; } });
-    return { right, empty, of: FORMS[form].length, by };
-  }
-  const weak = r => Object.keys(r.by).filter(k => r.by[k].right / r.by[k].of < .75);
-  const api = { LESSONS, FORMS, W, mark, weak };
+  const api = (typeof module !== 'undefined' ? require('./exam-core.js') : root.ExamCore).build({ LESSONS, A, B, W });
   if (typeof module !== 'undefined') module.exports = api; else root.ExamCh2 = api;
 })(this);

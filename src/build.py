@@ -3,8 +3,8 @@ Run: python3 src/build.py   Book: El-Moasser Biology 2026, main book; printed pa
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH = {
-  1: dict(icon='bone', title='Ch 1 · Support &amp; Movement in Living Organisms', sub='New step-by-step lessons · the first version is still here',
-          lead='إيه اللي بيخلّي الشجرة واقفة، وإيه اللي بيحرّك إيدك؟ الدروس دي بتتعمل من جديد خطوة بخطوة، ولحد ما تخلص، كل الفصل موجود في النسخة الأولى تحت.',
+  1: dict(icon='bone', title='Ch 1 · Support &amp; Movement in Living Organisms', sub='8 lessons and an exam · real anatomy you can take apart',
+          lead='إيه اللي بيخلّي الشجرة واقفة، وإيه اللي بيحرّك إيدك؟ 8 دروس خطوة بخطوة وبعدهم امتحان، وكل الرسومات معمولة من موديلات تشريح حقيقية. والنسخة الأولى لسه تحت لو عايز ألعابها والبطاقات.',
           lessons=[
     ('l11', '1-1', 'Support in Plants', 'ch1-l11.html', '9–13'),
     ('l12', '1-2', 'The Axial Skeleton', 'ch1-l12.html', '13–21'),

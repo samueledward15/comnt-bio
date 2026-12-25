@@ -1,16 +1,33 @@
-/* Comnt Bio Kit · exams. Needs every other kit, organ-art.js and exam-ch2.js.
+/* Comnt Bio Kit · exams. Needs every other kit, organ-art.js, bone-art*.js, exam-core.js and exam-ch1.js / exam-ch2.js.
+   data-ch="1" picks the chapter (2 when it is missing).
    data-bk="exam" data-form="A"      a paper: one question on screen, timer, flag, no feedback until it is handed in, then the result by lesson and the review
    data-bk="written" data-form="A"   written questions: write, open the model answer, tick the points you wrote
    Answers and the best mark stay on the device. */
 (function () {
   'use strict';
-  const { KIND, el, h, seedling } = window.BioKit, { K, svgOf, path, tube, text, lab, dot } = window.HormoneKit, X = window.ExamCh2, A = window.OrganArt, AU = window.AuxinEngine, I = window.ComntIcons;
+  const { KIND, el, h, seedling } = window.BioKit, { K, svgOf, path, tube, text, lab, dot } = window.HormoneKit, CH = { 1: window.ExamCh1, 2: window.ExamCh2 }, A = window.OrganArt, AU = window.AuxinEngine, I = window.ComntIcons;
   const MIN = 45, esc = s => s, ic = n => I ? I.line(n) : '';
   const store = { get(k) { try { return JSON.parse(localStorage.getItem('comnt:bio:exam:' + k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('comnt:bio:exam:' + k) : localStorage.setItem('comnt:bio:exam:' + k, JSON.stringify(v)); } catch (e) {} } };
   const num = (s, x, y, n) => { el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: K.ink, 'stroke-width': 3 }, s); text(s, x, y + 6, n); };
   const lead = (s, x1, y1, x2, y2, n) => { el('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: K.ink, 'stroke-width': 2.4, fill: 'none' }, s); num(s, x1, y1, n); };
   /* ---------- figures: no names on them, only the numbers of the question ---------- */
   const FIG = {
+    /* chapter 1 */
+    tissues(b, L) { const g = h('<div class="ex-seeds ex-tissues"></div>'); b.appendChild(g); L.forEach((t, i) => { const f = g.appendChild(h('<figure></figure>')); window.SupportKit.lens(svgOf(f, '0 0 320 320', 'Tissue ' + (i + 1)), t); f.insertAdjacentHTML('beforeend', `<b>${i + 1}</b>`); }); },
+    bone(b, o) { const B = window.BoneArt, s = svgOf(b, '0 0 420 ' + o.h, o.alt); B.draw(s, o.sc, { x: o.x, y: o.y, s: o.s, line: o.line || 1.4, col: k => o.col[k] || (o.sc === 'cage' && k === 'cart' ? 'cart' : '') || (o.sc === 'kf' && /^cart/.test(k) ? 'cart' : 'bone') }); o.n.forEach((q, i) => lead(s, q[2], q[3], o.x + q[0] * o.s, o.y + q[1] * o.s, o.tag ? o.tag[i] : i + 1)); },
+    sarco(b, w) {
+      const M = window.MuscleKit, u = 1.28, cx = 210;
+      if (w === 'pair') { const s = svgOf(b, '0 0 420 250', 'A sarcomere in two states, X and Y'); [['X', 1, 62], ['Y', 0, 186]].forEach(q => { M.sarco(s, cx + 14, q[2], 1.12, q[1], { lim: 182, gap: 24 }); num(s, 18, q[2], q[0]); }); path(s, 'M224 112V134M216 126L224 136L232 126', 'none'); return; }
+      if (w === 'parts') { const s = svgOf(b, '0 0 420 214', 'A sarcomere with four numbered parts'), G = M.sarco(s, cx, 118, u, 0, { lim: 198, gap: 28 }), t = 118; el('rect', { x: cx - G.ac, y: G.top, width: 2 * G.ac, height: G.bot - G.top, rx: 8, fill: 'none', stroke: K.ink, 'stroke-width': 2.4, 'stroke-dasharray': '5 5' }, s); lead(s, 60, 22, cx - G.z, G.top + 6, 1); lead(s, 138, 22, cx - G.my - 8, t - 42, 2); lead(s, 292, 22, cx + G.my - 24, t - 29, 3); lead(s, cx, 22, cx, G.top, 4); return; }
+      const s = svgOf(b, '0 0 420 236', 'The bands of a sarcomere, numbered'), G = M.shade(s, cx, 46, 36, u, 0, { lim: 198 }); M.sarco(s, cx, 134, u, 0, { lim: 198, gap: 22 }); num(s, cx - (G.my + G.z) / 2, 22, 1); num(s, cx, 22, 2); const br = (a, y, n) => { path(s, `M${cx - a} ${y}v7H${cx + a}v-7`, 'none'); num(s, cx, y + 7, n); }; br(G.my, 180, 3); br(G.z, 212, 4);
+    },
+    junction(b, T, n) { const s = svgOf(b, '0 0 420 282', 'The junction between a nerve ending and a muscle fiber'); window.NmjKit.junction(s, T); (n || []).forEach((q, i) => lead(s, q[0], q[1], q[2], q[3], i + 1)); },
+    potential(b, t) { const E = window.NmjEngine, f = g => Array.from({ length: 101 }, (_, i) => [i, g(i)]); FIG.graph(b, { x: [0, 100], y: [-90, 60], yt: [-70, 0, 40], xt: [], xl: 'Time', yl: 'Potential difference (mV)', s: [f(E.nerve), f(E.muscle)], n: [['Nerve', 10, 24], ['Muscle', 74, 24]], v: t, p: [['X', t, 0, 1]] }); },
+    trace(b, L, on) {
+      const s = svgOf(b, '0 0 420 226', 'Strength of the contraction of a muscle over time'), W = 366 / L.length, Y = v => 184 - v * 122; let d = '';
+      L.forEach((k, i) => { const x0 = 40 + i * W; el('rect', { x: x0, y: 26, width: W, height: 158, fill: k[0] === on ? '#FBE28A' : '#fff' }, s); for (let j = 0; j <= 100; j++) { const w = .5 - .5 * Math.cos(j / 100 * 6 * Math.PI), q = Math.min(1, j / 20), v = k[1] === 'spasm' ? .7 * q * q * (3 - 2 * q) : k[1] === 'fatigue' ? w * (1 - (Math.min(2, j / 33.4 | 0) + 1) * .2) : k[1] === 'rest' ? 0 : w; d += (d ? 'L' : 'M') + (x0 + j / 100 * W).toFixed(1) + ' ' + Y(v).toFixed(1); } if (i) el('path', { d: `M${x0} 46V184`, stroke: '#9AA6BC', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, s); });
+      el('path', { d, fill: 'none', stroke: '#D82B35', 'stroke-width': 4, 'stroke-linejoin': 'round' }, s); path(s, 'M40 20V184H410', 'none'); L.forEach((k, i) => num(s, 40 + (i + .5) * W, 34, k[0])); text(s, 6, 13, 'Contraction strength', 'start', 'font-size:14px'); text(s, 408, 206, 'Time', 'end', 'font-size:14px');
+    },
     photo(b, src, cred) { b.innerHTML = `<figure class="bk-real"><img src="labs/real/${src}.jpg" alt="Photograph for the question"><figcaption>${cred}</figcaption></figure>`; },
     table(b, head, rows) { b.innerHTML = `<table class="ex-table"><thead><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</tbody></table>`; },
     flow(b, items) { b.innerHTML = `<div class="ex-flow">${items.map(x => x[0] === '>' ? `<span class="ex-arrow">${x.slice(1) ? `<b>${x.slice(1)}</b>` : ''}${'<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2V26M4 18L12 27L20 18" fill="none" stroke="#22375C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>` : `<span class="ex-box">${x}</span>`).join('')}</div>`; },
@@ -60,13 +77,13 @@
 
   /* ---------- the paper ---------- */
   KIND.exam = box => {
-    const F = box.dataset.form, Q = X.FORMS[F], N = Q.length; box.className = 'bk ex'; let st = store.get(F) || {}, tick = 0;
-    const save = () => store.set(F, st), left = () => st.end ? Math.max(0, st.end - Date.now()) : null, mmss = ms => { const s = Math.ceil(ms / 1000); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+    const X = CH[box.dataset.ch || 2], F = box.dataset.form, SK = (box.dataset.ch === '1' ? 'c1' : '') + F, Q = X.FORMS[F], N = Q.length; box.className = 'bk ex'; let st = store.get(SK) || {}, tick = 0;
+    const save = () => store.set(SK, st), left = () => st.end ? Math.max(0, st.end - Date.now()) : null, mmss = ms => { const s = Math.ceil(ms / 1000); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
     const go = html => { box.innerHTML = html; }, on = (sel, fn) => box.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => fn(b)));
     clearInterval(box._t); box._t = setInterval(() => { if (st.on && st.end) { if (!left()) { hand(true); return; } const t = box.querySelector('.ex-time b'); if (t) { t.textContent = mmss(left()); t.parentNode.classList.toggle('is-low', left() < 3e5); } } }, 500);
 
     function start() {
-      go(`<div class="ex-start"><h3>Paper ${F}</h3><ul class="ex-facts"><li><b>${N}</b> questions</li><li><b>${MIN}</b> minutes</li><li><b>7</b> lessons</li></ul>
+      go(`<div class="ex-start"><h3>Paper ${F}</h3><ul class="ex-facts"><li><b>${N}</b> questions</li><li><b>${MIN}</b> minutes</li><li><b>${Object.keys(X.LESSONS).length}</b> lessons</li></ul>
         <p class="ar">زي اللجنة: مفيش تصحيح غير لما تسلّم الورقة. تقدر تسيب سؤال وترجع له، وتعلّم على اللي مش متأكد منه.</p>
         ${st.best != null ? `<p class="ex-best">Your best mark: <b>${st.best} / ${N}</b></p>` : ''}
         <div class="bk-bar"><button class="bk-pill bk-pill--go" data-t="1">Start with the timer</button><button class="bk-pill" data-t="0">Start without a timer</button>${st.last ? '<button class="bk-pill" data-r>See my last paper</button>' : ''}</div></div>`);
@@ -109,14 +126,14 @@
 
   /* ---------- written questions ---------- */
   KIND.written = box => {
-    const F = box.dataset.form, W = X.W[F]; box.className = 'bk ex'; const st = store.get('W' + F) || { t: {}, o: {}, k: {} }; let n = 0;
+    const X = CH[box.dataset.ch || 2], F = box.dataset.form, SK = 'W' + (box.dataset.ch === '1' ? 'c1' : '') + F, W = X.W[F]; box.className = 'bk ex'; const st = store.get(SK) || { t: {}, o: {}, k: {} }; let n = 0;
     const draw = () => {
       const q = W[n], open = st.o[n], k = st.k[n] || [];
       box.innerHTML = `<div class="ex-top"><span><b>${n + 1}</b> / ${W.length}</span><span class="ex-tag">${X.LESSONS[q[0]]}</span></div><p class="ex-stem">${q[1]}</p>
         <textarea class="ex-write" rows="4" aria-label="Your answer" placeholder="Write your answer here, or on paper"></textarea>
         ${open ? `<div class="ex-model"><h4>Model answer: tick the points you wrote</h4>${q[2].map((p, i) => `<label><input type="checkbox" data-c="${i}"${k.includes(i) ? ' checked' : ''}><span>${p}</span></label>`).join('')}<p class="ex-pts"><b>${k.length}</b> / ${q[2].length} points</p></div>` : ''}
         <div class="bk-bar ex-nav"><button class="bk-pill" data-m="-1"${n ? '' : ' disabled'}>Previous</button>${open ? '' : '<button class="bk-pill bk-pill--go" data-s>Show the model answer</button>'}<button class="bk-pill" data-m="1"${n < W.length - 1 ? '' : ' disabled'}>Next question</button></div>`;
-      const ta = box.querySelector('textarea'); ta.value = st.t[n] || ''; const save = () => store.set('W' + F, st);
+      const ta = box.querySelector('textarea'); ta.value = st.t[n] || ''; const save = () => store.set(SK, st);
       ta.addEventListener('input', () => { st.t[n] = ta.value; save(); }); ['keydown', 'keyup'].forEach(e => ta.addEventListener(e, x => x.stopPropagation()));
       box.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { n += +b.dataset.m; draw(); })); const s = box.querySelector('[data-s]'); if (s) s.addEventListener('click', () => { st.o[n] = 1; save(); draw(); });
       box.querySelectorAll('[data-c]').forEach(c => c.addEventListener('change', () => { st.k[n] = [...box.querySelectorAll('[data-c]:checked')].map(x => +x.dataset.c); save(); box.querySelector('.ex-pts b').textContent = st.k[n].length; }));
