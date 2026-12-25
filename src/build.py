@@ -29,6 +29,21 @@ CH = {
     ('l26', '2-6', 'The Pancreas &amp; Blood Sugar', 'ch2-l26.html', '82–86'),
     ('l27', '2-7', 'Sex Glands, Digestive Hormones &amp; Chapter Map', 'ch2-l27.html', '86–95'),
     ('x2', 'Exam', 'Chapter 2, Papers A and B', 'ch2-exam.html', '57–95')]),
+  3: dict(icon='flower', title='Ch 3 · Reproduction in Living Organisms', sub='11 lessons and an exam · from one Amoeba to a newborn',
+          lead='ازاي الحياة بتكمّل بعد ما الفرد يموت؟ من أميبا بتتقسم اتنين، للزهرة، للإنسان. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
+          lessons=[
+    ('l31', '3-1', 'Asexual Reproduction: Fission &amp; Budding', 'ch3-l31.html', '97–106'),
+    ('l32', '3-2', 'Regeneration, Spores, Parthenogenesis &amp; Tissue Culture', 'ch3-l32.html', '107–114'),
+    ('l33', '3-3', 'Sexual Reproduction: Conjugation &amp; Gametes', 'ch3-l33.html', '115–122'),
+    ('l34', '3-4', 'Alternation of Generations', 'ch3-l34.html', '123–130'),
+    ('l35', '3-5', 'The Flower, Pollen &amp; Ovule', 'ch3-l35.html', '131–137'),
+    ('l36', '3-6', 'Double Fertilization, Seeds &amp; Fruits', 'ch3-l36.html', '138–147'),
+    ('l37', '3-7', 'The Male System &amp; Sperm Formation', 'ch3-l37.html', '148–154'),
+    ('l38', '3-8', 'The Female System &amp; Ovum Formation', 'ch3-l38.html', '155–160'),
+    ('l39', '3-9', 'The Menstrual Cycle', 'ch3-l39.html', '161–166'),
+    ('l310', '3-10', 'Fertilization, Pregnancy &amp; Birth', 'ch3-l310.html', '167–175'),
+    ('l311', '3-11', 'Twins, Birth Control, IVF &amp; Cloning', 'ch3-l311.html', '176–181'),
+    ('x3', 'Exam', 'Chapter 3, Papers A and B', 'ch3-exam.html', '96–181')]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'
