@@ -1,0 +1,8 @@
+const E = require('../labs/conj-engine.js'); let bad = 0; const ok = (n, a, b = true) => { if (a !== b) { bad++; console.log('FAIL', n, a, 'expected', b); } };
+let p = null; for (let i = 0; i <= 100; i++) { const t = i / 100, s = E.scalariform(t), l = E.lateral(t), z = E.zygospore(t); if (s.out > 0) ok('adjacent first', s.near, 1); if (s.open) ok('protrusions met before the tube', s.out, 1); if (s.move > 0) ok('ball before moving', s.ball, 1); if (s.fused) ok('moved', s.move > .999); if (s.wall > 0) ok('zygote before the wall', s.fused && s.sets === 2); if (l.move > 0) ok('l opening', l.open > .999 && l.ball > .999); if (z.division) ok('p. 118 meiosis only after improvement', z.good); if (z.cells) ok('one nucleus left before mitosis', z.degenerate === 1 && z.sets === 1); if (!z.good) ok('dormant 2n', z.sets === 2 && z.nuclei === 1); }
+ok('4 nuclei', E.zygospore(.6).nuclei, 4); ok('germinates', E.zygospore(1).cells, 4); ok('filament n', E.scalariform(0).sets, 1);
+for (const n of [2, 4, 6, 8, 10]) ok('p. 119 Q2: half', E.count('lateral', n).zygospores, E.count('scalariform', n).zygospores / 2);
+ok('p. 116', [E.choose(true, 2).way, E.choose(true, 1).way, E.choose(false, 2).way, E.choose(false, 1).way].join(), 'mitosis,mitosis,scalariform,lateral'); ok('diversity', E.choose(false, 2).diversity > E.choose(false, 1).diversity);
+ok('p. 115 half', E.producers('sexual', 8) + '/' + E.producers('asexual', 8), '4/8'); ok('p. 120', E.GAMETE.male.perCell / E.GAMETE.female.perCell, 4);
+ok('p. 121 platypus', E.FERT.platypus.fert + E.FERT.platypus.dev, 'internalexternal'); ok('dolphin', E.FERT.dolphin.fert + E.FERT.dolphin.dev, 'internalinternal'); ok('fish', E.FERT.bony.fert !== E.FERT.shark.fert);
+console.log(bad ? 'FAILED' : 'ALL PASS'); process.exit(bad);
