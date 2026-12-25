@@ -1,0 +1,10 @@
+const E = require('../labs/contract-engine.js'); let bad = 0; const ok = (n, a, b = true) => { if (a !== b) { bad++; console.log('FAIL', n, a, 'expected', b); } };
+ok('p. 53 table', ['I', 'H', 'A', 'sarcomere', 'actinFilament', 'myosinFilament'].map(E.change).join(), 'shorter,shorter,same,shorter,same,same');
+ok('A = I + H + ... geometry', E.bands(0).sarcomere, E.bands(0).I + E.bands(0).A); ok('H nearly disappears', E.bands(1).H > 0 && E.bands(1).H < 10);
+ok('p. 55 ATP', E.ATP.aerobic + '/' + E.ATP.anaerobic, '38/2');
+const go = (e, T, s) => { s = s || E.start(); const seen = {}; for (let i = 0; i < T * 50; i++) { s = E.step(s, e, .02); const k = E.state(s, e); if (!(k in seen)) seen[k] = +s.t.toFixed(1); } return [s, seen]; };
+let [a, sa] = go(.4, 40); ok('light exercise stays normal', Object.keys(sa).join(), 'normal');
+let [v, sv] = go(1, 25); console.log('vigorous', sv); ok('p. 56 order', Object.keys(sv).join(), 'normal,fatigue,spasm'); ok('spasm: short of ATP', v.atp < .25); ok('the force stays up', E.force(v) > .5);
+let [q, sq] = go(0, 25, v); console.log('rest', sq); ok('p. 55 rest ends the spasm', !q.spasm && E.force(q) < .01 && q.atp > .9 && E.state(q, 0) === 'rest');
+ok('needs', ['c', 'r', 'b'].map(k => Object.keys(E.NEED).filter(x => E.NEED[x] === k).join('+')).join(), 'acetylcholine+calcium,cholinesterase,ATP');
+console.log(bad ? 'FAILED' : 'ALL PASS'); process.exit(bad);

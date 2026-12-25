@@ -52,7 +52,6 @@
     const c = act, G = 52; el('rect', { x: -5, y: 284, width: 430, height: 66, fill: '#fff' }, g); P(g, 'M-5 284H425', '', K.ink, 3); M.shade(el('g', {}, g), 132, 298, 34, .98, c, { lim: 116 }); text(g, 262, 311, c > .5 ? 'Contracted' : 'Relaxed', 'start', 'font-size:17px;fill:' + (c > .5 ? '#C2453B' : K.ink)); text(g, 262, 330, dep ? 'Depolarization' : 'Polarization', 'start', W6 + ';font-size:14.5px');
     return { act, dep };
   }
-  window.NmjKit = { junction, sign, ion, ach };
   const ST = [
     ['Rest state', 'polarization', 'مفيش أوامر. الأستيل كولين متخزّن في <b>الحويصلات</b>، والعضلة مرتخية.'],
     ['The nerve impulse arrives', 'from the brain or the spinal cord', 'الأمر وصل لنهاية <b>العصب الحركي</b>.'],
@@ -65,6 +64,7 @@
   const tag = (svg, x, y, t, c, w) => { el('rect', { x: x - w / 2, y: y - 12, width: w, height: 24, rx: 12, fill: '#fff', stroke: K.ink, 'stroke-width': 2 }, svg); if (c) el('circle', { cx: x - w / 2 + 14, cy: y, r: 5, fill: c }, svg); text(svg, x + (c ? 9 : 0), y + 5, t, 'middle', 'font-size:14.5px'); };
   const LAB = [svg => { lead(svg, 218, 78, 304, 14, 'Vesicle'); leadL(svg, 134, 226, 88, 262, 'Receptor'); lead(svg, 246, 204, 292, 262, 'Enzyme'); text(svg, 10, 18, 'Nerve ending', 'start', 'font-size:15px'); }, null, svg => tag(svg, 40, 16, 'Ca²⁺', CA, 66), svg => { tag(svg, 210, 268, 'Acetylcholine', CLEFT, 156); ach(svg, 147, 268); }, svg => tag(svg, 210, 268, 'Acetylcholine on its receptors', null, 230), svg => tag(svg, 362, 262, 'Na⁺', NA, 60), svg => { tag(svg, 150, 268, 'Choline', CHO, 92); tag(svg, 268, 268, 'Acetic acid', ACE, 118); }, null];
   const glide = (svg, from, to, ms, draw, done) => { if (calm) { draw(to); done(); return; } let t0 = 0; const f = n => { if (!svg.isConnected || svg.dataset.run !== id) return; t0 = t0 || n; const u = cl((n - t0) / ms); draw(mix(from, to, u)); if (u < 1) requestAnimationFrame(f); else done(); }, id = svg.dataset.run = Math.random().toString(36); requestAnimationFrame(f); };
+  window.NmjKit = { junction, sign, ion, ach, tag, glide };
   KIND.nmj = box => {
     const svg = svgOf(shell(box), '0 0 420 340', 'The neuro-muscular junction'), ctl = box.appendChild(h('<div class="bk-bar"></div>')), r = box.appendChild(readBox()); let i = 0;
     const draw = T => { svg.textContent = ''; junction(svg, T); }, bar = b => { ctl.innerHTML = `<button type="button" class="bk-pill" data-d="-1"${i && !b ? '' : ' disabled style="opacity:.4"'}>Back</button><button type="button" class="bk-pill bk-pill--go" data-d="1"${b ? ' disabled' : ''}>${i < 7 ? (i ? 'Next' : 'Send the impulse') : I.line('replay') + ' Again'}</button>`; };
