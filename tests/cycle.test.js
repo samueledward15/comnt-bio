@@ -1,0 +1,9 @@
+const E = require('../labs/cycle-engine.js'); let bad = 0; const ok = (n, a, b = true) => { if (a !== b) { bad++; console.log('FAIL', n, a, 'expected', b); } };
+const days = Array.from({ length: 281 }, (_, i) => i / 10), top = (k, f) => days.reduce((a, d) => E.level(k, d, f) > E.level(k, a, f) ? d : a, 0), low = k => days.reduce((a, d) => E.at(E.D[k], d) < E.at(E.D[k], a) ? d : a, 0);
+ok('p. 161 least temperature on day 14', low('temp'), 14); ok('estrogen, then LH, then progesterone', top('est') < top('lh') && top('lh') < top('pro')); ok('LH peak just before ovulation', top('lh') >= 12 && top('lh') <= 14); ok('p. 162 progesterone top near day 22', Math.abs(top('pro') - 22) < 1); ok('lining thinnest at the end of bleeding', low('lin'), 4);
+ok('stages', [1, 9, 14, 20, 27].map(d => E.STAGES[E.stage(d)].n).join(), '3,1,2,2,2'); ok('ovulation stage: 14 days', 28 - E.OV, 14); ok('growth of the follicle: 10 days', E.OV - 4, 10);
+ok('no NaN', ['ok', 'fsh', 'lh', 'cl'].every(f => Object.keys(E.D).every(k => days.every(d => { const v = E.level(k, d, f); return v >= 0 && v <= 101; }))));
+ok('no FSH, no ovulation', E.result('fsh').ovulation, false); ok('no LH, no progesterone', E.level('pro', 21, 'lh') < 5); ok('no LH, estrogen still rises', E.level('est', 12, 'lh') > 80); ok('luteum removed: early bleeding', E.result('cl').bleeding < 28);
+ok('p. 161 repeats', Object.values(E.BREED).map(b => b.n).join(), '1,2,12,13'); ok('about 400', E.ova(30), 390);
+const m = Array.from({ length: 87 }, (_, i) => i / 10); ok('p. 164 pregnancy is safe', m.every(x => E.preg(x).ok)); ok('luteum max at month 3', m.reduce((a, x) => E.preg(x).cl > E.preg(a).cl ? x : a, 0), 3); ok('lost in month 2: miscarriage', E.preg(2.5, true).ok, false); ok('delivery: levels fall', E.preg(9).ok, false);
+console.log(bad ? 'FAILED' : 'ALL PASS'); process.exit(bad);
