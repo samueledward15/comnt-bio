@@ -1,17 +1,31 @@
-/* Comnt Bio Kit · exams. Needs every other kit, organ-art.js, bone-art*.js, exam-core.js and exam-ch1.js / exam-ch2.js.
+/* Comnt Bio Kit · exams. Needs every other kit, organ-art.js, bone-art*.js, exam-core.js and exam-ch1.js … exam-ch3.js.
    data-ch="1" picks the chapter (2 when it is missing).
    data-bk="exam" data-form="A"      a paper: one question on screen, timer, flag, no feedback until it is handed in, then the result by lesson and the review
    data-bk="written" data-form="A"   written questions: write, open the model answer, tick the points you wrote
    Answers and the best mark stay on the device. */
 (function () {
   'use strict';
-  const { KIND, el, h, seedling } = window.BioKit, { K, svgOf, path, tube, text, lab, dot } = window.HormoneKit, CH = { 1: window.ExamCh1, 2: window.ExamCh2 }, A = window.OrganArt, AU = window.AuxinEngine, I = window.ComntIcons;
+  const { KIND, el, h, seedling } = window.BioKit, { K, svgOf, path, tube, text, lab, dot } = window.HormoneKit, CH = { 1: window.ExamCh1, 2: window.ExamCh2, 3: window.ExamCh3 }, A = window.OrganArt, AU = window.AuxinEngine, I = window.ComntIcons;
   const MIN = 45, esc = s => s, ic = n => I ? I.line(n) : '';
   const store = { get(k) { try { return JSON.parse(localStorage.getItem('comnt:bio:exam:' + k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('comnt:bio:exam:' + k) : localStorage.setItem('comnt:bio:exam:' + k, JSON.stringify(v)); } catch (e) {} } };
+  const pre = box => box.dataset.ch && box.dataset.ch !== '2' ? 'c' + box.dataset.ch : '';
   const num = (s, x, y, n) => { el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: K.ink, 'stroke-width': 3 }, s); text(s, x, y + 6, n); };
   const lead = (s, x1, y1, x2, y2, n) => { el('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: K.ink, 'stroke-width': 2.4, fill: 'none' }, s); num(s, x1, y1, n); };
   /* ---------- figures: no names on them, only the numbers of the question ---------- */
+  const at = (s, x, y, k) => el('g', { transform: `translate(${x} ${y}) scale(${k})` }, s), leads = (s, L) => L.forEach((q, i) => lead(s, q[0], q[1], q[2], q[3], q[4] || i + 1));
   const FIG = {
+    /* chapter 3 */
+    ovule(b) { const s = svgOf(b, '0 0 420 264', 'An ovule with four numbered parts'); window.FlowerKit.mature(at(s, 0, 14, 1)); leads(s, [[348, 60, 217, 101], [348, 108, 206, 133], [348, 156, 199, 184], [348, 204, 217, 174]]); },
+    heart(b) { const s = svgOf(b, '0 0 420 250', 'The lower surface of a fern gametophyte with three numbered parts'); window.AlternKit.heart(at(s, 196, 112, 1.06), 1, {}); leads(s, [[366, 176, 232, 150], [366, 62, 214, 92], [58, 214, 172, 206]]); },
+    male(b) { const s = svgOf(b, '0 0 420 330', 'The male genital system, a schematic view with four numbered parts'); window.MaleKit.male(at(s, 30, 2, 1)); leads(s, [[392, 292, 296, 262], [392, 118, 316, 150], [30, 196, 176, 156], [30, 120, 150, 118]]); s.querySelectorAll('text').forEach(t => { if (t.textContent === 'Bladder') t.remove(); }); },
+    female(b, w) {
+      const s = svgOf(b, '0 0 420 312', w === 'cut' ? 'A contraceptive method, X' : 'The female genital system, a schematic view with four numbered parts'), g = at(s, -10, 0, 1); window.FemaleKit.female(g);
+      if (w === 'cut') { [-1, 1].forEach(z => { const q = el('g', { transform: `translate(${220 + z * 92} 57) rotate(${z * -24})` }, g); el('rect', { x: -6, y: -18, width: 12, height: 36, rx: 3, fill: '#fff', stroke: K.ink, 'stroke-width': 2.8 }, q); [-10, 10].forEach(x => el('path', { d: `M${x} -14V14`, stroke: K.ink, 'stroke-width': 4, 'stroke-linecap': 'round' }, q)); }); lead(s, 210, 22, 124, 52, 'X'); lead(s, 210, 22, 296, 52, 'X'); return; }
+      leads(s, [[388, 200, 346, 148], [210, 24, 122, 54], [92, 210, 172, 108], [92, 274, 190, 266]]);
+    },
+    womb(b) { const s = svgOf(b, '0 0 420 300', 'The embryo in the uterus with four numbered parts'); window.PregKit.womb(at(s, 196, 142, 1), 0, 0, 1, 5); leads(s, [[52, 26, 160, 44], [44, 128, 137, 112], [372, 176, 266, 166], [372, 96, 279, 126]]); },
+    twins(b) { const s = svgOf(b, '0 0 420 290', 'Two embryos in one uterus'); window.TwinKit.twinWomb(s, 210, 134, 1, true); },
+    sperm(b) { const s = svgOf(b, '0 0 420 190', 'A sperm with four numbered parts'); window.MaleKit.sperm(s, 408, 96, 1.05, 1, {}); leads(s, [[392, 28, 400, 88], [330, 164, 330, 100], [288, 28, 290, 88], [120, 164, 150, 100]]); },
     /* chapter 1 */
     tissues(b, L) { const g = h('<div class="ex-seeds ex-tissues"></div>'); b.appendChild(g); L.forEach((t, i) => { const f = g.appendChild(h('<figure></figure>')); window.SupportKit.lens(svgOf(f, '0 0 320 320', 'Tissue ' + (i + 1)), t); f.insertAdjacentHTML('beforeend', `<b>${i + 1}</b>`); }); },
     bone(b, o) { const B = window.BoneArt, s = svgOf(b, '0 0 420 ' + o.h, o.alt); B.draw(s, o.sc, { x: o.x, y: o.y, s: o.s, line: o.line || 1.4, col: k => o.col[k] || (o.sc === 'cage' && k === 'cart' ? 'cart' : '') || (o.sc === 'kf' && /^cart/.test(k) ? 'cart' : 'bone') }); o.n.forEach((q, i) => lead(s, q[2], q[3], o.x + q[0] * o.s, o.y + q[1] * o.s, o.tag ? o.tag[i] : i + 1)); },
@@ -77,7 +91,7 @@
 
   /* ---------- the paper ---------- */
   KIND.exam = box => {
-    const X = CH[box.dataset.ch || 2], F = box.dataset.form, SK = (box.dataset.ch === '1' ? 'c1' : '') + F, Q = X.FORMS[F], N = Q.length; box.className = 'bk ex'; let st = store.get(SK) || {}, tick = 0;
+    const X = CH[box.dataset.ch || 2], F = box.dataset.form, SK = pre(box) + F, Q = X.FORMS[F], N = Q.length; box.className = 'bk ex'; let st = store.get(SK) || {}, tick = 0;
     const save = () => store.set(SK, st), left = () => st.end ? Math.max(0, st.end - Date.now()) : null, mmss = ms => { const s = Math.ceil(ms / 1000); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
     const go = html => { box.innerHTML = html; }, on = (sel, fn) => box.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => fn(b)));
     clearInterval(box._t); box._t = setInterval(() => { if (st.on && st.end) { if (!left()) { hand(true); return; } const t = box.querySelector('.ex-time b'); if (t) { t.textContent = mmss(left()); t.parentNode.classList.toggle('is-low', left() < 3e5); } } }, 500);
@@ -126,7 +140,7 @@
 
   /* ---------- written questions ---------- */
   KIND.written = box => {
-    const X = CH[box.dataset.ch || 2], F = box.dataset.form, SK = 'W' + (box.dataset.ch === '1' ? 'c1' : '') + F, W = X.W[F]; box.className = 'bk ex'; const st = store.get(SK) || { t: {}, o: {}, k: {} }; let n = 0;
+    const X = CH[box.dataset.ch || 2], F = box.dataset.form, SK = 'W' + pre(box) + F, W = X.W[F]; box.className = 'bk ex'; const st = store.get(SK) || { t: {}, o: {}, k: {} }; let n = 0;
     const draw = () => {
       const q = W[n], open = st.o[n], k = st.k[n] || [];
       box.innerHTML = `<div class="ex-top"><span><b>${n + 1}</b> / ${W.length}</span><span class="ex-tag">${X.LESSONS[q[0]]}</span></div><p class="ex-stem">${q[1]}</p>
