@@ -1,0 +1,6 @@
+const E = require('../labs/wbc-engine.js'); let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
+ok(Object.values(E.KIND).filter(k => k === 'g').length === 4, 'four granulocytes'); const s = E.inSample(2000); ok(s.T[0] === 1600 && s.B[0] === 200 && s.B[1] === 300 && s.NK[0] === 100 && s.NK[1] === 200, 'sample'); ok(E.PCT.B[0] + 80 + E.PCT.NK[1] === 100 && E.PCT.B[1] + 80 + E.PCT.NK[0] === 100, 'shares can add to 100');
+const e = k => E.respond(k, 1), top = k => Math.max(...[...Array(101)].map((_, i) => E.respond(k, i / 100).r));
+ok(e('normal').m === 0 && e('normal').r < .12 && top('normal') > .5, 'normal: cleared, then calm ' + JSON.stringify([e('normal'), top('normal')])); ok(e('noTS').m === 0 && e('noTS').r > .5, 'no TS: cleared, still high ' + JSON.stringify(e('noTS'))); ok(e('noTH').m > .3 && top('noTH') < top('normal') - .15, 'no TH: weak, microbes stay ' + JSON.stringify([e('noTH'), top('noTH')]));
+for (let t = 0; t <= 1; t += .05) { ok(E.virus(4, t, true) !== 'ill', 'far cell never ill with interferon'); } ok(E.virus(4, 1, false) === 'ill' && E.virus(0, .1, true) === 'ill' && E.virus(2, 1, true) === 'safe', 'virus');
+console.log(bad ? 'FAIL' : 'ALL PASS');
