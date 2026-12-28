@@ -44,6 +44,17 @@ CH = {
     ('l310', '3-10', 'Fertilization, Pregnancy &amp; Birth', 'ch3-l310.html', '167–175'),
     ('l311', '3-11', 'Twins, Birth Control, IVF &amp; Cloning', 'ch3-l311.html', '176–181'),
     ('x3', 'Exam', 'Chapter 3, Papers A and B', 'ch3-exam.html', '96–181')]),
+  4: dict(icon='shield', title='Ch 4 · Immunity in Living Organisms', sub='7 lessons and an exam · attack, defend, remember',
+          lead='كل يوم فيه ميكروبات بتحاول تدخل. النبات والإنسان بيدافعوا إزاي؟ اختار الدفاع بنفسك وشوف مين يعدّي. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
+          lessons=[
+    ('l41', '4-1', 'Immunity in Plants', 'ch4-l41.html', '182–191'),
+    ('l42', '4-2', 'The Lymphatic System &amp; Its Organs', 'ch4-l42.html', '192–198'),
+    ('l43', '4-3', 'White Blood Cells &amp; Assisting Chemicals', 'ch4-l43.html', '198–203'),
+    ('l44', '4-4', 'Antibodies', 'ch4-l44.html', '203–208'),
+    ('l45', '4-5', 'Natural Immunity', 'ch4-l45.html', '209–213'),
+    ('l46', '4-6', 'Acquired Immunity', 'ch4-l46.html', '213–220'),
+    ('l47', '4-7', 'Memory, Vaccines &amp; Comparison', 'ch4-l47.html', '221–228'),
+    ('x4', 'Exam', 'Chapter 4, Papers A and B', 'ch4-exam.html', '182–228')]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'
