@@ -1,11 +1,11 @@
-/* Comnt Bio Kit · exams. Needs every other kit, organ-art.js, bone-art*.js, exam-core.js and exam-ch1.js … exam-ch3.js.
+/* Comnt Bio Kit · exams. Needs every other kit, organ-art.js, bone-art*.js, exam-core.js and exam-ch1.js … exam-ch4.js.
    data-ch="1" picks the chapter (2 when it is missing).
    data-bk="exam" data-form="A"      a paper: one question on screen, timer, flag, no feedback until it is handed in, then the result by lesson and the review
    data-bk="written" data-form="A"   written questions: write, open the model answer, tick the points you wrote
    Answers and the best mark stay on the device. */
 (function () {
   'use strict';
-  const { KIND, el, h, seedling } = window.BioKit, { K, svgOf, path, tube, text, lab, dot } = window.HormoneKit, CH = { 1: window.ExamCh1, 2: window.ExamCh2, 3: window.ExamCh3 }, A = window.OrganArt, AU = window.AuxinEngine, I = window.ComntIcons;
+  const { KIND, el, h, seedling } = window.BioKit, { K, svgOf, path, tube, text, lab, dot } = window.HormoneKit, CH = { 1: window.ExamCh1, 2: window.ExamCh2, 3: window.ExamCh3, 4: window.ExamCh4 }, A = window.OrganArt, AU = window.AuxinEngine, I = window.ComntIcons;
   const MIN = 45, esc = s => s, ic = n => I ? I.line(n) : '';
   const store = { get(k) { try { return JSON.parse(localStorage.getItem('comnt:bio:exam:' + k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('comnt:bio:exam:' + k) : localStorage.setItem('comnt:bio:exam:' + k, JSON.stringify(v)); } catch (e) {} } };
   const pre = box => box.dataset.ch && box.dataset.ch !== '2' ? 'c' + box.dataset.ch : '';
@@ -14,6 +14,12 @@
   /* ---------- figures: no names on them, only the numbers of the question ---------- */
   const at = (s, x, y, k) => el('g', { transform: `translate(${x} ${y}) scale(${k})` }, s), leads = (s, L) => L.forEach((q, i) => lead(s, q[0], q[1], q[2], q[3], q[4] || i + 1));
   const FIG = {
+    /* chapter 4 */
+    antib(b) { const s = svgOf(b, '0 0 420 270', 'An antibody with four numbered parts'); window.AntibodyKit.abBig(s, 210, 132, .98, {}); leads(s, [[44, 30, 116, 76], [52, 118, 146, 84], [366, 132, 216, 144], [366, 214, 240, 170]]); },
+    cells4(b) { const s = svgOf(b, '0 0 420 128', 'Four immune cells, numbered'); ['neutrophil', 'lymphocyte', 'monocyte', 'mast'].forEach((t, i) => { window.WbcKit.wbc(s, t, 58 + i * 102, 50, i === 3 ? .8 : .86); num(s, 58 + i * 102, 111, i + 1); }); },
+    wound(b) { const N = window.NaturalKit, s = svgOf(b, '0 0 420 322', 'A wound in the skin with four numbered structures'), id = 'xw' + Math.random().toString(36).slice(2, 7); el('rect', { x: 1, y: 1, width: 418, height: 320, rx: 14 }, el('clipPath', { id }, s)); const g = el('g', { 'clip-path': `url(#${id})` }, s); el('rect', { x: 0, y: 0, width: 420, height: 322, fill: '#E3F1F8' }, g); N.skin(g, { y: 58, cx: 210, cut: 1, swell: .7, red: .8 }); N.vessel(g, 276, 26, .8, 1.3, { n: 8 }); [[172, 160, 20], [226, 172, -30], [196, 196, 60]].forEach(p => window.PlantDefKit.germ(g, p[0], p[1], .8, p[2])); window.WbcKit.wbc(g, 'mast', 336, 178, .76); for (let i = 0; i < 16; i++) N.gran(g, 250 + (i * 37) % 140, 220 + (i * 13) % 20, 3.2); window.WbcKit.wbc(g, 'neutrophil', 122, 206, .6); leads(s, [[396, 150, 366, 170], [24, 224, 48, 276], [24, 168, 98, 200], [396, 28, 340, 64]]); },
+    kill(b) { const { P } = window.MuscleKit, { E2 } = window.ReproKit, { mhc, tcell } = window.AcquiredKit, s = svgOf(b, '0 0 420 250', 'A T-cell attacks an infected cell; four numbered parts'), X = 268, Y = 126, R = 78, q = a => [X + Math.sin(a / 57.296) * R, Y - Math.cos(a / 57.296) * R]; [-90, 20, 150].forEach(a => mhc(s, ...q(a), a, .95, true)); E2(s, X, Y, R, null, '#F6E0B0', K.ink, 5); E2(s, X + 16, Y + 2, 28, null, '#C3A9E2', K.ink, 3); P(s, `M${X} ${Y + 2}q6 -14 12 0t12 0t8 -4`, '', '#7B3FA0', 4); [[-24, -42], [28, -48], [36, 48], [-14, 52]].forEach((p, j) => window.WbcKit.vir(s, X + p[0], Y + p[1], .72, j * 20));
+      [238, 254, 286, 302].forEach(a => { const p = q(a), z = el('g', { transform: `translate(${p[0]} ${p[1]}) rotate(${a})` }, s); el('rect', { x: -6, y: -7, width: 12, height: 14, fill: '#fff' }, z); [-11, 5].forEach(x => el('rect', { x, y: -8, width: 6, height: 16, rx: 3, fill: '#D8434E', stroke: K.ink, 'stroke-width': 1.8 }, z)); }); tcell(s, 122, Y, 38, 'TC', 90, true); s.querySelectorAll('text').forEach(t => t.remove()); leads(s, [[34, 38, 98, 100], [150, 228, 206, 176], [392, 126, 314, 128], [392, 214, 310, 180]]); },
     /* chapter 3 */
     ovule(b) { const s = svgOf(b, '0 0 420 264', 'An ovule with four numbered parts'); window.FlowerKit.mature(at(s, 0, 14, 1)); leads(s, [[348, 60, 217, 101], [348, 108, 206, 133], [348, 156, 199, 184], [348, 204, 217, 174]]); },
     heart(b) { const s = svgOf(b, '0 0 420 250', 'The lower surface of a fern gametophyte with three numbered parts'); window.AlternKit.heart(at(s, 196, 112, 1.06), 1, {}); leads(s, [[366, 176, 232, 150], [366, 62, 214, 92], [58, 214, 172, 206]]); },
