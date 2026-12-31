@@ -55,6 +55,16 @@ CH = {
     ('l46', '4-6', 'Acquired Immunity', 'ch4-l46.html', '213–220'),
     ('l47', '4-7', 'Memory, Vaccines &amp; Comparison', 'ch4-l47.html', '221–228'),
     ('x4', 'Exam', 'Chapter 4, Papers A and B', 'ch4-exam.html', '182–228')]),
+  5: dict(icon='dna', title='Ch 5 · DNA and Genetic Information', sub='6 lessons and an exam · the experiments that found the code of life',
+          lead='جواك 2 متر DNA في كل خلية. مين اكتشف إنه هو اللي شايل صفاتك، وشكله إيه، وبيتنسخ إزاي؟ هتعمل التجارب بنفسك. الشرح بالعامية، والأسئلة والمصطلحات بالإنجليزي زي الامتحان.',
+          lessons=[
+    ('l51', '5-1', 'Is DNA the Genetic Material?', 'ch5-l51.html', '230–237'),
+    ('l52', '5-2', 'The Structure of DNA', 'ch5-l52.html', '238–243'),
+    ('l53', '5-3', 'DNA Replication &amp; Repair', 'ch5-l53.html', '244–251'),
+    ('l54', '5-4', 'DNA in Prokaryotes &amp; Eukaryotes', 'ch5-l54.html', '252–257'),
+    ('l55', '5-5', 'The Genome', 'ch5-l55.html', '258–261'),
+    ('l56', '5-6', 'Mutations', 'ch5-l56.html', '261–268'),
+    ('x5', 'Exam', 'Chapter 5, Papers A and B', 'ch5-exam.html', '229–268')]),
 }
 ex = lambda f: os.path.exists(os.path.join(ROOT, 'src', f))
 rd = lambda f: open(os.path.join(ROOT, 'src', f), encoding='utf8').read().rstrip() + '\n'
